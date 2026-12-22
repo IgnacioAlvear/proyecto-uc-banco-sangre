@@ -143,3 +143,23 @@ Regla de trabajo: Ignacio decide; la IA propone y ejecuta. Cada etapa parte con 
 **Qué decidió o verificó Ignacio**
 - Formato PDF y fórmula de pedido (opción 1).
 - Pendiente: revisar la lista de decisiones de la sección 9 del informe.
+
+---
+
+## 2026-12-21 — Repositorio en GitHub
+
+**Qué se pidió**
+- Guardar el proyecto en GitHub.
+- Ignacio decidió: repositorio **privado** por ahora, mover `CLAUDE.md` dentro del proyecto y llamar al repositorio `proyecto-uc-banco-sangre`.
+
+**Qué hizo la IA**
+- Movió `CLAUDE.md` a la raíz del proyecto y actualizó sus rutas y su árbol de carpetas. También se corrigió el anexo del informe y se regeneró el PDF.
+- Instaló Git y GitHub CLI con `winget`, el instalador oficial de Windows.
+- Antes de subir, revisó qué archivos se incluían (77): `node_modules/` queda fuera por `.gitignore`, y no hay claves ni datos personales (los datos de `docs/` son ficticios).
+- Agregó `.gitattributes` para guardar los saltos de línea en un formato uniforme (LF).
+- Configuró la autoría solo para este repositorio, con el correo privado de GitHub (`…@users.noreply.github.com`), para no exponer el correo personal.
+- Creó el repositorio privado y subió el código: https://github.com/IgnacioAlvear/proyecto-uc-banco-sangre
+
+**Qué decidió o verificó Ignacio**
+- Visibilidad, nombre del repositorio y ubicación de `CLAUDE.md`.
+- Inició sesión en GitHub él mismo (`gh auth login`).
