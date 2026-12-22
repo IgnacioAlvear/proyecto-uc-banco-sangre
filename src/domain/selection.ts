@@ -13,6 +13,9 @@ import type { Componente, Grupo, UnidadInventario } from './types.ts';
  *   nivel 2: compatibles que no sean O negativo
  *   nivel 3: O negativo (el donante universal se cuida para quien no tiene otra opción)
  * A igual nivel, primero la unidad que vence antes.
+ * Si también vencen el mismo día, primero la que se registró antes (decisión de
+ * Ignacio, 22-12-2026). El inventario debe llegar en orden de registro, como lo
+ * entrega Store.listUnits.
  *
  * Esta función es pura: no reserva nada ni toca la base de datos. Solo dice
  * qué unidades conviene usar; la reserva real (transacción) es la etapa 3.
@@ -79,10 +82,10 @@ function compareCandidatas(a: Candidata, b: Candidata): number {
     // 1º: menor nivel primero (1 antes que 2, 2 antes que 3).
     a.nivel - b.nivel ||
     // 2º: a igual nivel, la que vence antes.
-    compareDates(a.unidad.vence, b.unidad.vence) ||
-    // Desempate final por id, para que el resultado sea siempre el mismo.
-    a.unidad.unidad_id.localeCompare(b.unidad.unidad_id)
+    compareDates(a.unidad.vence, b.unidad.vence)
   );
+  // 3º: si todo empata, la comparación da 0 y `sort` (que en JavaScript es estable)
+  // mantiene el orden en que llegaron: el orden de registro.
 }
 
 /** Elige qué unidades reservar para un pedido, según R3, R4 y R5. */
@@ -122,7 +125,7 @@ export function selectUnits(
     ranking.push({ unidad, nivel });
   }
 
-  // Se ordenan las candidatas por nivel, vencimiento e id.
+  // Se ordenan las candidatas por nivel y vencimiento (los empates conservan el orden de registro).
   ranking.sort(compareCandidatas);
   // Se toman las primeras N (N = cantidad pedida) y se quedan solo las unidades.
   const elegidas = ranking.slice(0, pedido.cantidad).map((c) => c.unidad);

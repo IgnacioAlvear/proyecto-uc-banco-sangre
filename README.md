@@ -12,7 +12,7 @@ Servicio que lleva el inventario de un banco de sangre ficticio: **recibe donaci
 
 ```bash
 npm install
-npm test             # 118 pruebas (CA1–CA7, unitarias, API y concurrencia)
+npm test             # 120 pruebas (CA1–CA7, unitarias, API y concurrencia)
 npm run typecheck    # revisión de tipos
 npm run dev          # levanta la API → http://localhost:3000/docs (Swagger)
 npm run demo:consola # procesa las 40 solicitudes de docs/ y muestra el resultado
@@ -98,7 +98,7 @@ stateDiagram-v2
 | R1 Vida útil | `domain/expiry.ts` | GR 42, plaquetas 5, plasma 365 días desde la extracción |
 | R2 Estados | `domain/unitState.ts`, `infrastructure/store.ts` | Tabla de transiciones + UPDATE condicional |
 | R3 Compatibilidad | `domain/compatibility.ts` | ABO y Rh por separado; tabla 8×8 probada completa |
-| R4 Preferencia | `domain/selection.ts` | Nivel 1 idéntico → 2 compatible no O- → 3 O-; dentro del nivel, vence antes |
+| R4 Preferencia | `domain/selection.ts` | Nivel 1 idéntico → 2 compatible no O- → 3 O-; dentro del nivel, vence antes; si empatan, la registrada primero |
 | R5 Vencidas | `application/refreshInventory.ts` | Se descartan al evaluarlas (al inicio de cada operación) |
 | R6 Idempotencia y concurrencia | `application/requests.ts`, `infrastructure/db.ts` | `request_id` único; transacción IMMEDIATE + UPDATE condicional + índice único |
 | R7 Alertas | `domain/alerts.ts` | Vencimiento ≤3 días (≤1 plaquetas); stock < umbral (`docs/umbrales.json`) |
@@ -114,17 +114,27 @@ stateDiagram-v2
 | 2 | **Una unidad se usa hasta el final de su día de vencimiento** (`vencida ⇔ hoy > vence`) | Los datos no traen hora de vencimiento. Decidido por Ignacio |
 | 3 | **Pedido que no alcanza: no se reserva nada.** Responde "rechazada" + motivo y queda **en espera**; el encargado reintenta, acepta parcial o cancela | Ver sección 6. Decidido por Ignacio |
 | 4 | **Idempotencia**: mismo `request_id` → mismo resultado; con otros datos → 409. `fecha_hora` no se compara | En `solicitudes.jsonl` las repetidas solo difieren en la hora del envío |
-| 5 | **Concurrencia**: transacción IMMEDIATE + UPDATE condicional (1 fila exacta) + índice único | Tres defensas independientes; probado con hilos en paralelo |
+| 5 | **Concurrencia**: transacción IMMEDIATE + UPDATE condicional (1 fila exacta) + índice único | Tres protecciones independientes; probado con hilos en paralelo |
 | 6 | **Registro de cambios de estado** append-only (`unit_state_log`) | Trazabilidad; triggers impiden editarlo o borrarlo |
 | 7 | **Compatibilidad solo para glóbulos rojos** | El enunciado deja plaquetas y plasma fuera de alcance |
 | 8 | **Reservas del CSV** (14, sin ID ni hora) se cargan como "carga inicial" y se cancelan al pasar el 16-12 | El archivo no trae esas columnas. Decidido por Ignacio |
 | 9 | **Fechas sin hora + reloj inyectable** (`today()` / `now()`) | Evita errores de un día por zona horaria; la regla de 24 h sí necesita hora |
 
-Otras decisiones menores: desempate final por `unidad_id` (resultados repetibles); una reserva vence al cumplir exactamente 24 h; no se registran donaciones vencidas ni con fecha futura.
+Otras decisiones (confirmadas por Ignacio el 22-12-2026):
+
+- **Desempate por orden de registro**: si dos unidades tienen el mismo nivel y vencen el mismo día, se reserva la que se registró primero.
+- Una reserva vence al cumplir **exactamente 24 h**.
+- Una solicitud de **plaquetas o plasma** queda "rechazada" (no en espera), porque nunca se podría cumplir.
+- Una solicitud cuyas reservas vencen sin usarse pasa a **"expirada"**.
+- Mientras una solicitud está en espera, **sus unidades no quedan apartadas**.
+- Una **donación ya vencida se registra, pero queda "descartada"** (para que quede constancia; nunca se reserva). Una fecha de extracción futura se rechaza.
+- Códigos HTTP: 201 al crear una solicitud, 200 si es repetida, 409 conflicto, 422 regla de negocio.
+- En la API, `fecha_hora` es opcional: si falta, se usa la hora del reloj.
+- El servidor parte en **modo demo** (reloj en el 16-12-2026 08:00). Cómo cambiar el reloj: ver los comentarios de `src/server.ts` o la sección 1.
 
 ---
 
-## 6. Pregunta de la defensa: "¿qué pasa si piden 30 O- y solo hay 12?"
+## 6. Caso clave: "¿qué pasa si piden 30 O- y solo hay 12?"
 
 1. El sistema **no reserva ninguna**: una reserva parcial automática podría dejar al paciente con menos sangre de la necesaria y quitarle esas unidades a otro.
 2. Responde **"rechazada: faltan N de 30 unidades compatibles (hay 12)"** y la solicitud queda **en espera** en la cola del encargado (`GET /solicitudes/en-espera`).
@@ -162,7 +172,7 @@ Las pruebas de aceptación **leen `docs/ejemplos_aceptacion.json`** y comparan c
 | `GET /solicitudes`, `GET /solicitudes/{id}` | Todos | Consultar |
 | `GET /solicitudes/en-espera` | Encargado | Cola de decisión |
 | `POST /solicitudes/{id}/reintentar` · `/aceptar-parcial` · `/cancelar` | Encargado | Decidir sobre una solicitud en espera |
-| `POST /donaciones` | Tecnólogo | Registrar donación (calcula el vencimiento) |
+| `POST /donaciones` | Tecnólogo | Registrar donación (calcula el vencimiento; si ya venció, queda descartada) |
 | `GET /unidades`, `GET /unidades/{id}` | Tecnólogo | Inventario; unidad con historial de estados |
 | `POST /unidades/{id}/transfundir` · `/descartar` | Tecnólogo | Transfusión (422 si venció) y baja |
 | `GET /alertas` | Tecnólogo | R7 |
@@ -212,7 +222,7 @@ Se usó **Claude Code** (Claude Opus 5.5) dentro de VS Code. El registro complet
 - este README.
 
 **Cómo se verificó:**
-- 118 pruebas automáticas, incluidas las de aceptación que leen el JSON oficial;
+- 120 pruebas automáticas, incluidas las de aceptación que leen el JSON oficial;
 - cálculos hechos a mano antes de programar (CA4, CA7 y la recomendación de pedido);
 - **pruebas "rompiendo a propósito"**, que confirmaron que las pruebas detectan errores;
 - prueba del servidor real.

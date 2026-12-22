@@ -60,15 +60,15 @@
 <div class="portada">
   <div class="gota"></div>
   <h1>Banco de sangre<br>“que no se venza ni falte”</h1>
-  <div class="sub">Informe del proyecto · Guía de uso en Swagger · Guía de estudio para la defensa</div>
+  <div class="sub">Informe del proyecto · Guía de uso en Swagger · Guía de estudio</div>
   <div class="kpis">
     <div class="kpi"><b>8</b><span>reglas de negocio (R1–R8)</span></div>
     <div class="kpi"><b>7/7</b><span>criterios de aceptación</span></div>
-    <div class="kpi"><b>118</b><span>pruebas automáticas en verde</span></div>
+    <div class="kpi"><b>120</b><span>pruebas automáticas en verde</span></div>
     <div class="kpi"><b>3/3</b><span>extras que suman</span></div>
   </div>
   <div class="meta">
-    Autor: Ignacio · Entrega y defensa (Build Day): martes 22-12-2026<br>
+    Autor: Ignacio · Entrega: martes 22-12-2026<br>
     Informe generado el 19-12-2026 y actualizado el 22-12-2026 · Datos 100 % ficticios · Fecha de referencia de los datos: 16-12-2026<br>
     Proyecto: <code>d:\Proyectos\Banco_Sangre</code>
   </div>
@@ -83,14 +83,14 @@
     <li><b>Cómo funciona por dentro</b>: capas, estados y el camino de una solicitud.</li>
     <li><b>Cómo ponerlo en marcha</b>: comandos y problemas comunes.</li>
     <li><b>Tutorial paso a paso en Swagger</b>: 20 pasos con lo que vas a ver.</li>
-    <li><b>Guion de demo de 5 minutos</b> para la defensa.</li>
+    <li><b>Guion de demo de 5 minutos.</b></li>
     <li><b>Guía de estudio</b>: orden de lectura, conceptos clave y plan para el 20 y el 21 de diciembre.</li>
-    <li><b>Preguntas probables de la defensa, con respuestas.</b></li>
-    <li><b>Decisiones que debes confirmar y poder defender como tuyas.</b></li>
+    <li><b>Preguntas frecuentes, con respuestas.</b></li>
+    <li><b>Decisiones revisadas y confirmadas.</b></li>
     <li><b>Anexos</b>: rutas de la API, reglas y archivos, pruebas y comandos.</li>
   </ol>
   <div class="caja info">
-    <p><b>Cómo usar este informe.</b> Lee primero las secciones 1 a 3 para entender el proyecto. Después haz el tutorial de la sección 5 con el servidor encendido: es la mejor forma de aprenderlo. Usa las secciones 6 a 9 para preparar la defensa.</p>
+    <p><b>Cómo usar este informe.</b> Lee primero las secciones 1 a 3 para entender el proyecto. Después haz el tutorial de la sección 5 con el servidor encendido: es la mejor forma de aprenderlo. Las secciones 6 a 9 sirven para profundizar: demostración, estudio del código, preguntas frecuentes y decisiones.</p>
   </div>
 </div>
 
@@ -129,7 +129,7 @@
   </ul>
 
   <div class="caja clave">
-    <p><b>La respuesta a la pregunta de la defensa en una frase:</b> “Si piden 30 O- y hay 12, el sistema no reserva ninguna. Responde que faltan 18, explica el motivo y deja la solicitud en espera, para que el encargado decida con información: reintentar cuando lleguen donaciones, aceptar las 12 o cancelar. Al mismo tiempo, la alerta de stock muestra esa demanda y el sistema entrega a qué donantes O- llamar.”</p>
+    <p><b>El caso clave en una frase:</b> “Si piden 30 O- y hay 12, el sistema no reserva ninguna. Responde que faltan 18, explica el motivo y deja la solicitud en espera, para que el encargado decida con información: reintentar cuando lleguen donaciones, aceptar las 12 o cancelar. Al mismo tiempo, la alerta de stock muestra esa demanda y el sistema entrega a qué donantes O- llamar.”</p>
   </div>
 </div>
 
@@ -202,11 +202,11 @@
     <li>El esquema SQL de <code>db.ts</code> se explica en un comentario aparte, encima del SQL, para no modificar el esquema.</li>
   </ul>
   <div class="caja ok">
-    <p><b>¿Cómo sabemos que los comentarios no cambiaron nada?</b> Un script comparó cada archivo con su versión anterior, ignorando comentarios y espacios: 0 diferencias de código. Para comprobar que el script sí detecta cambios, se cambió <code>&gt;</code> por <code>&gt;=</code> a propósito y lo marcó. Además, el chequeo de tipos no da errores y las 118 pruebas siguen pasando.</p>
+    <p><b>¿Cómo sabemos que los comentarios no cambiaron nada?</b> Un script comparó cada archivo con su versión anterior, ignorando comentarios y espacios: 0 diferencias de código. Para comprobar que el script sí detecta cambios, se cambió <code>&gt;</code> por <code>&gt;=</code> a propósito y lo marcó. Además, el chequeo de tipos no da errores y todas las pruebas siguen pasando.</p>
   </div>
 
   <div class="caja ok">
-    <p><b>¿Cómo sabemos que las pruebas sirven?</b> En cada etapa se “rompió a propósito” una regla clave y se comprobó que las pruebas fallaban. Por ejemplo: cambiar <code>&gt;</code> por <code>&gt;=</code> en el vencimiento, invertir el orden de preferencia, quitar el candado de la transacción o cambiar el límite de 90 días. Después se restauró el código. Esto se llama <i>prueba de mutación</i>, y es un buen argumento para la defensa.</p>
+    <p><b>¿Cómo sabemos que las pruebas sirven?</b> En cada etapa se “rompió a propósito” una regla clave y se comprobó que las pruebas fallaban. Por ejemplo: cambiar <code>&gt;</code> por <code>&gt;=</code> en el vencimiento, invertir el orden de preferencia, quitar el candado de la transacción o cambiar el límite de 90 días. Después se restauró el código. Esto se llama <i>prueba de mutación</i>, y demuestra que las pruebas sirven de verdad.</p>
   </div>
 </div>
 
@@ -250,7 +250,7 @@
     <text x="630" y="130" font-size="10.5" fill="#5f6368" text-anchor="middle">transfundida y descartada</text>
     <text x="630" y="145" font-size="10.5" fill="#5f6368" text-anchor="middle">son finales: de ahí no se sale</text>
   </svg>
-  <p>Cualquier otro cambio se rechaza con dos defensas: la tabla de transiciones (<code>unitState.ts</code>) y el UPDATE, que solo cambia la fila si la unidad sigue en el estado esperado.</p>
+  <p>Cualquier otro cambio se rechaza con dos protecciones: la tabla de transiciones (<code>unitState.ts</code>) y el UPDATE, que solo cambia la fila si la unidad sigue en el estado esperado.</p>
 
   <h3>Estados de una solicitud</h3>
   <table>
@@ -282,14 +282,14 @@
   <p>Abre una terminal en VS Code (<b>Terminal → New Terminal</b>) en la carpeta <code>Banco_Sangre</code>:</p>
 <pre>cd d:\Proyectos\Banco_Sangre
 npm install           # solo la primera vez (instala dependencias)
-npm test              # 118 pruebas → deben salir todas en verde
+npm test              # 120 pruebas → deben salir todas en verde
 npm run dev           # levanta la API</pre>
   <p>Cuando aparezca <code>Swagger (probar la API): http://localhost:3000/docs</code>, abre esa dirección en el navegador.</p>
 
   <table>
     <tr><th>Comando</th><th>Para qué</th></tr>
     <tr><td><code>npm run dev</code></td><td>API que se reinicia sola al guardar cambios (para trabajar).</td></tr>
-    <tr><td><code>npm start</code></td><td>API sin reinicio automático (para la demo de la defensa).</td></tr>
+    <tr><td><code>npm start</code></td><td>API sin reinicio automático (recomendado para una demostración).</td></tr>
     <tr><td><code>npm test</code></td><td>Corre todas las pruebas.</td></tr>
     <tr><td><code>npm run typecheck</code></td><td>Revisa los tipos de TypeScript.</td></tr>
     <tr><td><code>npm run demo:consola</code></td><td>Procesa las 40 solicitudes y muestra el resultado en la terminal, sin navegador.</td></tr>
@@ -360,7 +360,7 @@ npm run dev           # levanta la API</pre>
     <span class="ruta post">POST /solicitudes</span> · el cuerpo del paso 5 con <code>"cantidad":2</code>
     <p class="espera">Verás: código <b>409</b>, <code>"error": "CONFLICTO_REQUEST_ID"</code>, con el mensaje <i>“ya existe con otros datos (cantidad)”</i>.</p></div>
 
-  <div class="paso"><span class="num">8</span><span class="titulo">La pregunta de la defensa: pedir 30 O- (decisión 3)</span><br>
+  <div class="paso"><span class="num">8</span><span class="titulo">El caso clave: pedir 30 O- (decisión 3)</span><br>
     <span class="ruta post">POST /solicitudes</span> · cuerpo:
 <pre>{"request_id":"REQ-DEMO-30","establecimiento_deis":999003,"paciente_id":"PAC-901",
  "tipo_identificador":7,"receptor_grupo":"O-","componente":"globulos_rojos","cantidad":30}</pre>
@@ -421,17 +421,17 @@ npm run dev           # levanta la API</pre>
 <!-- ============================ 6. GUION DEMO ============================ -->
 <div class="seccion">
   <h2>6. Guion de demo de 5 minutos</h2>
-  <p>Antes de presentar: <b>reinicia el servidor</b> (<code>npm start</code>), deja Swagger abierto y ten los JSON de los pasos 5 y 8 copiados en un bloc de notas.</p>
+  <p>Antes de la demostración: <b>reinicia el servidor</b> (<code>npm start</code>), deja Swagger abierto y ten los JSON de los pasos 5 y 8 copiados en un bloc de notas.</p>
   <table>
     <tr><th>Min</th><th>Qué haces</th><th>Qué dices</th></tr>
     <tr><td>0:00</td><td>Muestras Swagger y <code>GET /demo/reloj</code>.</td><td>“Es una API. El reloj está fijo en el 16-12, la fecha de referencia de los datos, para que todo sea reproducible.”</td></tr>
     <tr><td>0:30</td><td><code>GET /alertas</code></td><td>“Al partir ya hay 6 grupos bajo su umbral y 14 unidades por vencer. Las que vencen hoy se pueden usar todavía, y se avisa.”</td></tr>
     <tr><td>1:15</td><td>Paso 5 (O+) y repetirlo (paso 6).</td><td>“Reserva la O+ que vence antes, para que no se pierda. Si el hospital reenvía la misma solicitud, no reserva dos veces: idempotencia por request_id.”</td></tr>
-    <tr><td>2:00</td><td>Paso 8 (30 O-).</td><td>“La pregunta de la defensa. No reservo a medias: respondo el motivo, faltan 21, y la solicitud queda en espera para que decida una persona.”</td></tr>
+    <tr><td>2:00</td><td>Paso 8 (30 O-).</td><td>“El caso clave. No reservo a medias: respondo el motivo, faltan 21, y la solicitud queda en espera para que decida una persona.”</td></tr>
     <tr><td>2:45</td><td><code>GET /alertas</code> (O-) y <code>GET /donantes/convocar?grupo=O-</code></td><td>“La alerta muestra esa demanda, y aquí está a quién llamar, primero quien lleva más tiempo sin donar.”</td></tr>
     <tr><td>3:30</td><td><code>POST /demo/reloj</code> 24 h y luego <code>GET /unidades/U-1094</code></td><td>“Pasaron 24 horas: las reservas no usadas vuelven a disponible, y cada cambio queda en el historial.”</td></tr>
     <tr><td>4:15</td><td>Paso 18 (transfundir U-1084).</td><td>“Una unidad vencida nunca se transfunde: se descarta y responde 422.”</td></tr>
-    <tr><td>4:40</td><td>Terminal: <code>npm test</code></td><td>“118 pruebas, incluidos los 7 criterios leídos del JSON oficial y una prueba con hilos en paralelo que compiten por la misma unidad.”</td></tr>
+    <tr><td>4:40</td><td>Terminal: <code>npm test</code></td><td>“120 pruebas, incluidos los 7 criterios leídos del JSON oficial y una prueba con hilos en paralelo que compiten por la misma unidad.”</td></tr>
   </table>
   <div class="caja clave"><p><b>Si algo falla en vivo:</b> Ctrl + C, <code>npm start</code> y retomas. La base de datos en memoria vuelve al estado inicial, y eso es una ventaja.</p></div>
 </div>
@@ -462,7 +462,7 @@ npm run dev           # levanta la API</pre>
   <h4>Idempotencia</h4>
   <p>Hacer lo mismo dos veces tiene el mismo efecto que hacerlo una vez. Si el hospital reenvía la solicitud porque se cortó internet, no se reserva el doble. Se logra con el <code>request_id</code> único.</p>
   <h4>Concurrencia y “condición de carrera”</h4>
-  <p>Dos solicitudes llegan al mismo tiempo, las dos “ven” la última O- libre y las dos la reservan. Se evita con tres defensas:</p>
+  <p>Dos solicitudes llegan al mismo tiempo, las dos “ven” la última O- libre y las dos la reservan. Se evita con tres protecciones:</p>
   <ol>
     <li><b>Transacción IMMEDIATE:</b> toma el candado al empezar y atiende de a una.</li>
     <li><b>UPDATE condicional:</b> “reserva solo si sigue disponible” y verifica que cambió exactamente 1 fila.</li>
@@ -481,15 +481,15 @@ npm run dev           # levanta la API</pre>
   <table>
     <tr><th>Día</th><th>Mañana</th><th>Tarde</th></tr>
     <tr><td><b>Dom 20-12</b></td><td>Enunciado, README y secciones 1–3 de este informe. Archivos 1–5 del orden de lectura.</td><td>Tutorial completo (sección 5) con el servidor. Archivos 6–8. Explicar en voz alta el camino de una solicitud.</td></tr>
-    <tr><td><b>Lun 21-12</b></td><td>Archivos 9–10. Responder las preguntas de la sección 8 <b>sin mirar</b> y después comparar.</td><td>Ensayar el guion de 5 min dos veces, cronometrado. Revisar la sección 9 (decisiones) y confirmar cada una.</td></tr>
-    <tr><td><b>Mar 22-12</b></td><td colspan="2">Antes de presentar: <code>npm test</code>, <code>npm start</code>, Swagger abierto y los JSON listos.</td></tr>
+    <tr><td><b>Lun 21-12</b></td><td>Archivos 9–10. Responder las preguntas de la sección 8 <b>sin mirar</b> y después comparar.</td><td>Ensayar el guion de 5 min dos veces, cronometrado. Repasar la sección 9 (decisiones).</td></tr>
+    <tr><td><b>Mar 22-12</b></td><td colspan="2">Antes de la demostración: <code>npm test</code>, <code>npm start</code>, Swagger abierto y los JSON listos.</td></tr>
   </table>
   <div class="caja info"><p><b>Técnica recomendada:</b> explica cada decisión como si se la contaras a alguien que no sabe programar. Si no puedes explicarla simple, vuelve al archivo correspondiente.</p></div>
 </div>
 
 <!-- ============================ 8. PREGUNTAS ============================ -->
 <div class="seccion">
-  <h2>8. Preguntas probables de la defensa, con respuestas</h2>
+  <h2>8. Preguntas frecuentes, con respuestas</h2>
 
   <div class="qa"><div class="q">1. ¿Qué pasa si un hospital pide 30 unidades de O negativo y solo hay 12?</div>
   <div class="a">No se reserva ninguna. El sistema responde “rechazada: faltan 18 de 30 (hay 12)” y la solicitud queda en espera. La alerta de O- muestra esa demanda, y <code>/donantes/convocar</code> entrega a quién llamar. El encargado decide: reintentar, aceptar las 12 o cancelar. Así no se reparte a medias de forma automática ni se quita sangre a otros pacientes sin que lo decida una persona.</div></div>
@@ -498,7 +498,7 @@ npm run dev           # levanta la API</pre>
   <div class="a">Porque 12 de 30 puede no servirle al paciente, y esas 12 quedarían bloqueadas para otros que sí podrían cubrirse completos. Es una decisión clínica: el sistema da la información y la persona decide. Si se decide aceptar, existe <code>aceptar-parcial</code>.</div></div>
 
   <div class="qa"><div class="q">3. ¿Cómo evitas reservar dos veces la misma unidad?</div>
-  <div class="a">Con tres defensas: la transacción IMMEDIATE (de a una), el UPDATE condicional que exige 1 fila cambiada y el índice único en la base de datos. Lo probé con 8 hilos en paralelo compitiendo por 3 unidades: exactamente 3 reservan y ninguna se repite. Y cuando quité las defensas, la prueba falló.</div></div>
+  <div class="a">Con tres protecciones: la transacción IMMEDIATE (de a una), el UPDATE condicional que exige 1 fila cambiada y el índice único en la base de datos. Lo probé con 8 hilos en paralelo compitiendo por 3 unidades: exactamente 3 reservan y ninguna se repite. Y cuando quité las protecciones, la prueba falló.</div></div>
 
   <div class="qa"><div class="q">4. ¿Y si llega la misma solicitud dos veces?</div>
   <div class="a">El <code>request_id</code> es único. Si llega igual, devuelvo lo que ya se hizo, con código 200 y <code>repetida: true</code>. Si llega con otros datos, respondo 409 de conflicto, porque no sé cuál es la correcta. No comparo <code>fecha_hora</code>, porque es la hora del envío: en los datos, las repetidas solo cambian en eso.</div></div>
@@ -552,22 +552,30 @@ npm run dev           # levanta la API</pre>
   <div class="a">Guardar un mínimo de O- para receptores O-. Medir la demanda por unidad consumida y con más días de historia. Apartar unidades para las solicitudes en espera durante un tiempo corto. Agregar autenticación y roles (fuera de alcance en el enunciado).</div></div>
 </div>
 
-<!-- ============================ 9. DECISIONES A CONFIRMAR ============================ -->
+<!-- ============================ 9. DECISIONES REVISADAS ============================ -->
 <div class="seccion">
-  <h2>9. Decisiones que debes confirmar</h2>
-  <p>Estas decisiones las tomó la IA dentro de lo que autorizaste y quedaron marcadas como <i>“pendiente de revisión”</i> en <code>USO_IA.md</code>. Revísalas: si estás de acuerdo, márcalas, y así podrás defenderlas como propias. Si alguna no te convence, avísame y la cambiamos.</p>
+  <h2>9. Decisiones revisadas y confirmadas</h2>
+  <p>Estas decisiones las propuso la IA. Ignacio las revisó una por una el 22-12-2026: aprobó ocho tal como estaban y cambió dos.</p>
+
+  <h3>Aprobadas tal como estaban</h3>
   <ul class="check">
     <li><b>Una reserva vence exactamente a las 24 h</b> (a las 23:59:59 sigue vigente; a las 24:00 ya no).</li>
-    <li><b>Desempate por <code>unidad_id</code></b> cuando el nivel y el vencimiento son iguales, para que el resultado sea siempre el mismo.</li>
     <li><b>Una solicitud de plaquetas o plasma queda “rechazada”</b> (no en espera), porque nunca se podría cumplir.</li>
-    <li><b><code>fecha_hora</code> no cuenta</b> para decidir si un pedido repetido es el mismo.</li>
+    <li><b><code>fecha_hora</code> no cuenta</b> para decidir si un pedido repetido es el mismo (las 5 repetidas de <code>solicitudes.jsonl</code> solo difieren en la hora).</li>
     <li><b>Una solicitud cuyas reservas vencen sin usarse pasa a “expirada”</b> y no vuelve a la cola del encargado.</li>
-    <li><b>No se registra una donación ya vencida ni con fecha futura.</b></li>
     <li><b>Mientras una solicitud está en espera, sus unidades no quedan apartadas.</b></li>
     <li><b>Códigos HTTP:</b> 201 al crear una solicitud (aunque quede rechazada, el cuerpo lo dice), 200 si es repetida, 409 conflicto y 422 regla de negocio.</li>
     <li><b>En la API, <code>fecha_hora</code> es opcional</b>: si falta, se usa la hora del reloj.</li>
-    <li><b>El servidor parte en modo demo</b> (reloj en el 16-12); con <code>RELOJ=sistema</code> usa la fecha real.</li>
+    <li><b>El servidor parte en modo demo</b> (reloj en el 16-12-2026 08:00). Como se pidió, <code>src/server.ts</code> explica en comentarios las tres formas de cambiar el reloj: <code>DEMO_INICIO</code> para partir en otra fecha, <code>POST /demo/reloj</code> para adelantarlo con el servidor encendido y <code>RELOJ=sistema</code> para usar la fecha real.</li>
   </ul>
+
+  <h3>Cambiadas por Ignacio</h3>
+  <table>
+    <tr><th>Decisión</th><th>Antes</th><th>Ahora</th></tr>
+    <tr><td>Desempate al reservar (mismo nivel y mismo vencimiento)</td><td>Ganaba el <code>unidad_id</code> menor.</td><td><b>Gana la unidad que se registró primero</b> (primera en entrar, primera en salir). La base entrega el inventario en orden de registro y la selección conserva ese orden en los empates.</td></tr>
+    <tr><td>Donación que llega ya vencida</td><td>Se rechazaba (422) y no quedaba registro.</td><td><b>Se registra, pero queda “descartada”</b>, con el motivo en su historial; nunca se puede reservar. Una fecha de extracción futura se sigue rechazando (400).</td></tr>
+  </table>
+  <div class="caja ok"><p><b>Verificado:</b> hay 2 pruebas nuevas (desempate por orden de registro y donación vencida registrada como descartada), y en total 120 pruebas en verde. Para comprobar que la prueba del desempate sirve, se volvió a ordenar por id a propósito: la prueba falló, y después se restauró el código.</p></div>
 
   <h3>Decisiones tuyas (ya confirmadas)</h3>
   <table>
@@ -594,7 +602,7 @@ npm run dev           # levanta la API</pre>
     <tr><td><span class="ruta post">POST /solicitudes/{id}/reintentar</span></td><td>Encargado</td><td>Volver a evaluar · 409 si no está en espera</td></tr>
     <tr><td><span class="ruta post">POST /solicitudes/{id}/aceptar-parcial</span></td><td>Encargado</td><td>Reservar lo que hay · 422 si no hay ninguna</td></tr>
     <tr><td><span class="ruta post">POST /solicitudes/{id}/cancelar</span></td><td>Encargado</td><td>Cerrar</td></tr>
-    <tr><td><span class="ruta post">POST /donaciones</span></td><td>Tecnólogo</td><td>Registrar · 201, 400 fecha futura, 409 id repetido, 422 ya vencida</td></tr>
+    <tr><td><span class="ruta post">POST /donaciones</span></td><td>Tecnólogo</td><td>Registrar · 201 (si ya venció, queda descartada), 400 fecha futura, 409 id repetido</td></tr>
     <tr><td><span class="ruta get">GET /unidades</span></td><td>Tecnólogo</td><td>Inventario (filtros <code>estado</code>, <code>grupo</code>, <code>componente</code>)</td></tr>
     <tr><td><span class="ruta get">GET /unidades/{id}</span></td><td>Tecnólogo</td><td>Unidad, reserva activa e historial</td></tr>
     <tr><td><span class="ruta post">POST /unidades/{id}/transfundir</span></td><td>Tecnólogo</td><td>409 si no está reservada · 422 vencida o reserva vencida</td></tr>

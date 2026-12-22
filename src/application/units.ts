@@ -24,7 +24,11 @@ export interface DonacionInput {
   fecha_extraccion: string;
 }
 
-/** El tecnólogo registra una donación; el sistema calcula su vencimiento (R1). */
+/**
+ * El tecnólogo registra una donación; el sistema calcula su vencimiento (R1).
+ * Si la donación ya venció, igual se registra (para que quede constancia), pero
+ * queda directamente "descartada" y nunca se puede reservar (decisión de Ignacio, 22-12-2026).
+ */
 export function registrarDonacion(ctx: AppContext, input: DonacionInput): UnitRow {
   const { store, clock } = ctx;
   // Transacción simple (sin mantenimiento lazy: registrar no depende del resto del inventario).
@@ -47,16 +51,18 @@ export function registrarDonacion(ctx: AppContext, input: DonacionInput): UnitRo
     }
     // Se calcula el vencimiento según el componente (R1).
     const vence = expiryDate(input.componente, extraccion);
-    // Si ya venció, no tiene sentido registrarla como disponible.
-    if (isExpired(vence, today)) {
-      throw new BancoError('UNIDAD_VENCIDA', `La unidad ya venció el ${vence}; no se registra como disponible`);
-    }
+    // ¿Llegó ya vencida?
+    const vencida = isExpired(vence, today);
     // Instante del registro.
     const at = clock.now().toISOString();
-    // Se guarda la unidad como disponible.
-    store.insertUnit({ ...input, fecha_extraccion: extraccion, vence, estado: 'disponible' });
-    // Se anota en el historial (estado anterior null: la unidad recién nace).
-    store.logState(input.unidad_id, null, 'disponible', 'donación registrada', null, at);
+    // Se guarda la unidad: disponible si está vigente, descartada si ya venció (R5: nunca se usa).
+    store.insertUnit({ ...input, fecha_extraccion: extraccion, vence, estado: vencida ? 'descartada' : 'disponible' });
+    // Se anota en el historial (estado anterior null: la unidad recién nace), con el motivo correspondiente.
+    if (vencida) {
+      store.logState(input.unidad_id, null, 'descartada', `donación registrada ya vencida (venció el ${vence}, R5)`, null, at);
+    } else {
+      store.logState(input.unidad_id, null, 'disponible', 'donación registrada', null, at);
+    }
     // Se devuelve la unidad tal como quedó guardada ("!" indica que seguro existe).
     return store.getUnit(input.unidad_id)!;
   });

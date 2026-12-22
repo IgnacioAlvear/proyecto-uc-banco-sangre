@@ -27,7 +27,10 @@ export function rutasUnidades(app: FastifyInstance, { ctx }: AppDeps): void {
       schema: {
         tags,
         summary: 'Registrar una donación (tecnólogo)',
-        description: 'El sistema calcula el vencimiento (R1): glóbulos rojos 42 días, plaquetas 5, plasma 365.',
+        description:
+          'El sistema calcula el vencimiento (R1): glóbulos rojos 42 días, plaquetas 5, plasma 365. ' +
+          'Si la donación ya venció, se registra igual pero queda "descartada" (nunca se reserva). ' +
+          'Una fecha de extracción futura se rechaza (400).',
         body: aJsonSchema(donacionBody),
       },
     },

@@ -16,7 +16,7 @@ import { gr, pedido } from '../support.ts';
 /**
  * R6 — "dos solicitudes simultáneas no pueden reservar la misma unidad".
  *
- * Dos líneas de defensa:
+ * Dos líneas de protección:
  *  1. Cada solicitud corre en una transacción IMMEDIATE: toma el candado de
  *     escritura al empezar, así que las solicitudes se atienden de a una.
  *  2. La reserva es un UPDATE condicional (`WHERE estado = 'disponible'`) que debe

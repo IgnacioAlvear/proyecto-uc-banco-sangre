@@ -29,7 +29,7 @@ describe('registrarDonacion', () => {
     expect(ctx.store.stateLog('U-9')).toMatchObject([{ estado_anterior: null, estado_nuevo: 'disponible', motivo: 'donación registrada' }]);
   });
 
-  it('rechaza fecha futura, fecha inválida, id repetido y unidades ya vencidas', () => {
+  it('rechaza fecha futura, fecha inválida e id repetido', () => {
     const ctx = crearContexto([gr('U-1', 'O+', '2026-12-01')]);
     // Datos base válidos; cada caso cambia un solo campo.
     const base = { unidad_id: 'U-9', grupo: 'A+', componente: 'globulos_rojos', fecha_extraccion: '2026-12-16' } as const;
@@ -39,8 +39,20 @@ describe('registrarDonacion', () => {
     expect(codigo(() => registrarDonacion(ctx, { ...base, fecha_extraccion: '2026-02-30' }))).toBe('DATOS_INVALIDOS');
     // U-1 ya existe.
     expect(codigo(() => registrarDonacion(ctx, { ...base, unidad_id: 'U-1' }))).toBe('YA_EXISTE');
+  });
+
+  it('una donación ya vencida se registra, pero queda descartada y nunca se reserva', () => {
+    const ctx = crearContexto();
     // Extraída el 01-11: venció el 13-12.
-    expect(codigo(() => registrarDonacion(ctx, { ...base, fecha_extraccion: '2026-11-01' }))).toBe('UNIDAD_VENCIDA');
+    const u = registrarDonacion(ctx, { unidad_id: 'U-VIEJA', grupo: 'O+', componente: 'globulos_rojos', fecha_extraccion: '2026-11-01' });
+    // Queda registrada como descartada, con su vencimiento.
+    expect(u).toMatchObject({ estado: 'descartada', vence: '2026-12-13' });
+    // El historial explica por qué nació descartada.
+    expect(ctx.store.stateLog('U-VIEJA')).toMatchObject([
+      { estado_anterior: null, estado_nuevo: 'descartada', motivo: 'donación registrada ya vencida (venció el 2026-12-13, R5)' },
+    ]);
+    // No se puede reservar: la solicitud queda sin unidades compatibles.
+    expect(solicitar(ctx, pedido('REQ-1', 'O+')).motivo).toBe('sin_unidades_compatibles');
   });
 });
 

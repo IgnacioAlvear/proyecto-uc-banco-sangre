@@ -5,14 +5,14 @@
 Servicio que lleva el inventario de un banco de sangre ficticio: recibe donaciones, reserva la unidad correcta para cada solicitud, descarta lo vencido y avisa antes de que un grupo se acabe.
 
 - **Autor:** Ignacio (ingeniero en informática, recién titulado).
-- **Entrega:** martes 22-12-2026. Hay una defensa oral (Build Day).
+- **Entrega:** martes 22-12-2026.
 - **Fecha de referencia de los datos:** 16-12-2026 (ver `docs/LEEME.txt`).
 - **Enunciado y datos:** todo está en `docs/`. Esos archivos NO se modifican nunca.
 
 ## Cómo trabajar con Ignacio
 
 - Ignacio decide; Claude propone y ejecuta. Antes de cada etapa, presentar un plan corto y esperar aprobación.
-- Explicar las decisiones en español, de forma simple, como a alguien que no conoce el tema. Ignacio debe poder defender cada decisión en la presentación.
+- Explicar las decisiones en español, de forma simple, como a alguien que no conoce el tema. Ignacio debe poder explicar cada decisión.
 - Al terminar cada etapa: correr las pruebas y resumir qué se hizo y por qué en 5 a 10 líneas.
 - Registrar el uso de IA en `USO_IA.md`, en la raíz del proyecto (fecha, qué se pidió, qué se generó, qué decidió o verificó Ignacio). El README debe incluir una sección de uso de IA basada en ese registro.
 - Si algo del enunciado es ambiguo, NO inventar: proponer opciones, recomendar una y preguntar.
@@ -103,13 +103,16 @@ Los resultados esperados oficiales están en `docs/ejemplos_aceptacion.json`. La
 
 1. **Vencimiento "lazy":** ✅ aprobado e implementado (etapa 3). El vencimiento y las reservas de más de 24 horas se evalúan al inicio de cada caso de uso, en vez de depender de un proceso programado (`src/application/refreshInventory.ts`). Un rechazo de negocio conserva ese mantenimiento: la unidad vencida queda descartada aunque la operación se rechace (`src/application/transaction.ts`).
 2. **¿Una unidad es usable el mismo día que vence?** ✅ DECIDIDO por Ignacio (19-12-2026): **sí**. Los datos no traen hora de vencimiento (solo `fecha_extraccion` AAAA-MM-DD), así que la unidad es usable durante todo su día de vencimiento y queda vencida desde el día siguiente: `vencida ⇔ hoy > vence`. Una unidad que vence hoy aparece en las alertas como "vence hoy (0 días)".
-3. **Solicitudes que no se pueden cumplir completas:** ✅ DECIDIDO por Ignacio (19-12-2026): **no se reserva nada parcial.** La solicitud se rechaza indicando el motivo (por ejemplo "faltan 21 de 30" o "sin unidades compatibles") y queda **en espera** para que el encargado decida qué hacer. Es la pregunta de la defensa: "¿qué pasa si piden 30 O- y solo hay 12?".
+3. **Solicitudes que no se pueden cumplir completas:** ✅ DECIDIDO por Ignacio (19-12-2026): **no se reserva nada parcial.** La solicitud se rechaza indicando el motivo (por ejemplo "faltan 21 de 30" o "sin unidades compatibles") y queda **en espera** para que el encargado decida qué hacer. Es el caso clave: "¿qué pasa si piden 30 O- y solo hay 12?".
 4. **Idempotencia:** ✅ implementada (etapa 3). Tabla de solicitudes con `request_id` único. Si se repite, devuelve el estado de la solicitud original sin crear otra reserva. Si llega el mismo `request_id` con datos distintos, se rechaza con error de conflicto. **`fecha_hora` no se compara**: es la hora del envío, y las repetidas de `solicitudes.jsonl` difieren justo en eso.
 5. **Concurrencia:** ✅ implementada (etapa 3). Transacción `IMMEDIATE` (toma el candado de escritura al empezar) + UPDATE condicional (`WHERE estado = 'disponible'`) que debe afectar exactamente una fila + índice único (una reserva activa por unidad). Prueba con hilos en paralelo en `tests/concurrency/`.
 6. **Registro de cambios de estado:** ✅ implementado (etapa 3). Tabla `unit_state_log`; triggers impiden modificarla o borrarla.
 7. **Compatibilidad solo para glóbulos rojos:** plaquetas y plasma quedan fuera de alcance según el enunciado.
 8. **Reservas que vienen en `unidades.csv`:** ✅ DECIDIDO por Ignacio (19-12-2026). Toda reserva debe quedar ligada a un ID de solicitud y, si lo tiene, se verifica. Las 14 unidades `reservada` del CSV no traen ID ni hora (el archivo no tiene esas columnas), así que se cargan como reservas de origen "carga inicial" con fecha 16-12-2026, y **se cancelan (vuelven a disponible) cuando pasa ese día**.
 9. **Pedido repetido:** se aplica la decisión 4 (confirmado por Ignacio).
+10. **Decisiones menores** ✅ revisadas por Ignacio (22-12-2026):
+    - Aprobadas tal cual: la reserva vence exactamente a las 24 h; plaquetas o plasma → "rechazada"; `fecha_hora` no se compara en pedidos repetidos; solicitud con reservas vencidas → "expirada"; en espera no aparta unidades; códigos HTTP 201/200/409/422; `fecha_hora` opcional en la API; modo demo por defecto (con comentarios en `src/server.ts` sobre cómo cambiar el reloj).
+    - Cambiadas: **desempate por orden de registro** (antes por `unidad_id`); **una donación ya vencida se registra como "descartada"** (antes se rechazaba). Una fecha de extracción futura se sigue rechazando.
 
 ## Fuera de alcance
 
@@ -128,7 +131,7 @@ Interfaz gráfica, compatibilidad de plaquetas y plasma, autenticación.
 3. **Reservas:** reserva con transacción, vencimiento lazy (R5), idempotencia y concurrencia (R6). Pruebas CA5, CA6 y concurrencia.
 4. **Alertas y donantes:** R7 y R8. Prueba CA7. ✅
 5. **API:** rutas Fastify (registrar donación, solicitar, transfundir, descartar, alertas, donantes a convocar) + Swagger UI en `/docs` (opción A elegida por Ignacio). ✅
-6. **Cierre:** README (modelo de estados, decisiones, cómo ejecutar, uso de IA), extras y ensayo de la defensa. ✅ README, recomendación de pedido (opción 1: sin extrapolar) e informe PDF para Ignacio en `informe/`. Queda: Ignacio revisa la sección 9 del informe y ensaya la defensa.
+6. **Cierre:** README (modelo de estados, decisiones, cómo ejecutar, uso de IA) y extras. ✅ README, recomendación de pedido (opción 1: sin extrapolar), informe PDF para Ignacio en `informe/`, código comentado en español y revisión de las decisiones de la sección 9 del informe (22-12-2026).
 
 ## Primera instrucción sugerida
 

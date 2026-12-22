@@ -91,10 +91,11 @@ describe('selectUnits', () => {
     expect(sel.faltan).toBe(1);
   });
 
-  it('el desempate por id hace el resultado siempre igual', () => {
-    // Mismo grupo y mismo vencimiento: decide el id (U-1 antes que U-2).
+  it('desempate por orden de registro: a igual nivel y vencimiento, primero la que llegó antes', () => {
+    // Mismo grupo y mismo vencimiento: se respeta el orden del inventario (orden de registro),
+    // aunque el id de U-2 sea "mayor" que el de U-1.
     const sel = selectUnits(pedido('O+', 2), [u('U-2', 'O+', '2026-12-20'), u('U-1', 'O+', '2026-12-20')], HOY);
-    expect(sel.elegidas.map((x) => x.unidad_id)).toEqual(['U-1', 'U-2']);
+    expect(sel.elegidas.map((x) => x.unidad_id)).toEqual(['U-2', 'U-1']);
   });
 
   it('rechaza componentes fuera de alcance y cantidades inválidas', () => {
@@ -125,7 +126,7 @@ describe('selectUnits con el inventario real de docs/unidades.csv (hoy 16-12)', 
     expect(sel.elegidas[0]).toMatchObject({ unidad_id: 'U-1021', vence: '2026-12-16' });
   });
 
-  it('pregunta de la defensa: piden 30 O- y solo hay 9 usables → parcial, faltan 21', () => {
+  it('piden 30 O- y solo hay 9 usables → parcial, faltan 21', () => {
     const sel = selectUnits(pedido('O-', 30), inventario, HOY);
     expect(sel.resultado).toBe('parcial');
     expect(sel.elegidas).toHaveLength(9);

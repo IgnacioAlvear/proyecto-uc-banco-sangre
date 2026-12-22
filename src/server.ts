@@ -33,9 +33,31 @@ if (store.listUnits().length === 0) {
   seedDonors(store, data.donantes);
 }
 
+// ---------------------------------------------------------------------------
+// MODO DEMO Y CÓMO CAMBIAR EL RELOJ
+//
+// Por defecto el servidor parte en modo demo: "hoy" es el 16-12-2026 a las 08:00
+// (la fecha de referencia de los datos) y el reloj NO avanza solo.
+//
+// Hay tres formas de cambiarlo:
+//
+//  1. Partir en otra fecha u hora: variable de entorno DEMO_INICIO ("AAAA-MM-DDTHH:mm").
+//       PowerShell:  $env:DEMO_INICIO = '2026-12-17T09:30'; npm start
+//
+//  2. Adelantar el reloj con el servidor ya encendido: en Swagger, sección "Demo",
+//     POST /demo/reloj con el cuerpo { "avanzar_horas": 24 }.
+//     GET /demo/reloj muestra la fecha y hora actuales del reloj.
+//     (Solo avanza; para volver atrás hay que reiniciar el servidor.)
+//
+//  3. Usar la fecha y hora reales del computador (sin rutas de demo):
+//       PowerShell:  $env:RELOJ = 'sistema'; npm start
+//
+// Para volver al modo demo normal en la misma terminal, borrar las variables:
+//       Remove-Item Env:RELOJ, Env:DEMO_INICIO -ErrorAction SilentlyContinue
+// ---------------------------------------------------------------------------
 // Modo demo salvo que se pida explícitamente el reloj del sistema.
 const modoDemo = process.env.RELOJ !== 'sistema';
-// Reloj de la demo, por defecto el 16-12-2026 a las 08:00.
+// Reloj de la demo, por defecto el 16-12-2026 a las 08:00 (se cambia con DEMO_INICIO).
 const demoClock = new FixedClock(process.env.DEMO_INICIO ?? '2026-12-16T08:00');
 // Reloj que usará la aplicación.
 const clock: Clock = modoDemo ? demoClock : systemClock;

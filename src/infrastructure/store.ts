@@ -143,15 +143,20 @@ export class Store {
     return row ? toUnit(row as Record<string, unknown>) : undefined;
   }
 
-  /** Lista unidades, opcionalmente filtradas por estados, ordenadas por id. */
+  /**
+   * Lista unidades, opcionalmente filtradas por estados, en ORDEN DE REGISTRO.
+   * `rowid` es el número interno que SQLite asigna a cada fila al insertarla y
+   * siempre crece: ordenar por él = la primera unidad registrada va primero.
+   * La selección (R4) usa este orden para desempatar (decisión de Ignacio, 22-12-2026).
+   */
   listUnits(estados?: readonly Estado[]): UnitRow[] {
     const rows = estados
       // Con filtro: se arma "IN (?,?,...)" con tantos "?" como estados, y se pasan los estados.
       ? this.db
-          .prepare(`SELECT * FROM units WHERE estado IN (${estados.map(() => '?').join(',')}) ORDER BY unidad_id`)
+          .prepare(`SELECT * FROM units WHERE estado IN (${estados.map(() => '?').join(',')}) ORDER BY rowid`)
           .all(...estados)
       // Sin filtro: todas.
-      : this.db.prepare('SELECT * FROM units ORDER BY unidad_id').all();
+      : this.db.prepare('SELECT * FROM units ORDER BY rowid').all();
     // Cada fila se convierte en UnitRow.
     return (rows as Record<string, unknown>[]).map(toUnit);
   }

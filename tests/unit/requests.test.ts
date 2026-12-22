@@ -49,6 +49,13 @@ describe('solicitar', () => {
     expect(reservas[0]?.vence_en).toBe('2026-12-17T10:00:00.000Z'); // 24 h después
   });
 
+  it('desempate por orden de registro: con igual grupo y vencimiento, se reserva la registrada primero', () => {
+    // Dos O+ que vencen el mismo día; se registra primero U-B y después U-A.
+    const ctx = crearContexto([gr('U-B', 'O+', '2026-12-01'), gr('U-A', 'O+', '2026-12-01')]);
+    // Gana U-B (llegó antes), aunque por id U-A iría primero.
+    expect(solicitar(ctx, pedido('REQ-1', 'O+')).unidades).toEqual(['U-B']);
+  });
+
   it('decisión 3: si no alcanzan, NO reserva ninguna y queda en espera con el motivo', () => {
     // Solo dos O-.
     const ctx = crearContexto([gr('U-1', 'O-', '2026-12-01'), gr('U-2', 'O-', '2026-12-02')]);

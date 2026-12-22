@@ -26,7 +26,9 @@ export function rutasDemo(app: FastifyInstance, { ctx }: AppDeps, demo: NonNulla
   // GET /demo/reloj: muestra el reloj.
   app.get('/demo/reloj', { schema: { tags, summary: 'Ver el reloj de la demo' } }, async () => reloj());
 
-  // POST /demo/reloj: adelanta el reloj N horas.
+  // POST /demo/reloj: adelanta el reloj N horas. Ejemplo de cuerpo: { "avanzar_horas": 24 }.
+  // Solo avanza: para volver al inicio hay que reiniciar el servidor.
+  // Para partir en otra fecha, ver DEMO_INICIO en src/server.ts.
   app.post(
     '/demo/reloj',
     {

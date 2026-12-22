@@ -119,12 +119,12 @@ Regla de trabajo: Ignacio decide; la IA propone y ejecuta. Cada etapa parte con 
 ## 2026-12-19 — Etapa 6 (Cierre)
 
 **Qué se pidió**
-- Cerrar el proyecto, un informe descargable de todo lo hecho, recomendaciones de uso en Swagger, una guía de estudio para la defensa y un paso a paso para aprender a usarlo.
+- Cerrar el proyecto, un informe descargable de todo lo hecho, recomendaciones de uso en Swagger, una guía de estudio del proyecto y un paso a paso para aprender a usarlo.
 - Ignacio eligió el informe en **PDF** y la fórmula de pedido **sin extrapolar** (opción 1).
 
 **Qué generó la IA**
 - Extra de recomendación de pedido: `src/domain/restock.ts`, el caso de uso en `src/application/alerts.ts` y la ruta `GET /recomendacion-pedido`. La IA calculó a mano la demanda por grupo antes de programar (total 58, a pedir 54) y la prueba compara contra ese cálculo.
-- `README.md` completo: ejecución, arquitectura, diagramas de estados, reglas → archivos, decisiones, respuesta a la pregunta de la defensa, pruebas, API, extras, limitaciones y uso de IA.
+- `README.md` completo: ejecución, arquitectura, diagramas de estados, reglas → archivos, decisiones, respuesta al caso clave (30 O- con 12 disponibles), pruebas, API, extras, limitaciones y uso de IA.
 - Mensajes de validación de la API en español (configuración de idioma de Zod).
 - Informe PDF de 20 páginas (`informe/Informe_Banco_de_Sangre.pdf`, fuente `informe/informe.html`, generado con Edge headless):
   - resumen y trabajo etapa por etapa;
@@ -204,3 +204,38 @@ Regla de trabajo: Ignacio decide; la IA propone y ejecuta. Cada etapa parte con 
 
 **Qué decidió o verificó Ignacio**
 - Pidió comentar las pruebas y actualizar el PDF.
+
+---
+
+## 2026-12-22 — Revisión de las decisiones (sección 9) y documentación centrada en el proyecto
+
+**Qué se pidió**
+- Revisar las 10 decisiones que la IA había tomado y que estaban pendientes de revisión (sección 9 del informe).
+- Que la documentación y el código describan solo el proyecto, sin referencias a su uso fuera de él.
+
+**Qué decidió Ignacio**
+- **Aprobó tal como estaban:**
+  - la reserva vence exactamente a las 24 h;
+  - plaquetas o plasma → "rechazada";
+  - `fecha_hora` no se compara en pedidos repetidos;
+  - una solicitud con reservas vencidas pasa a "expirada";
+  - en espera no se apartan unidades;
+  - códigos HTTP 201/200/409/422;
+  - `fecha_hora` opcional en la API;
+  - modo demo por defecto. Pidió dejar comentado en el código cómo cambiar el reloj.
+- **Cambió:**
+  - desempate **por orden de registro** (antes por `unidad_id`);
+  - una **donación ya vencida se registra como "descartada"** (antes se rechazaba). La fecha futura se sigue rechazando.
+- Para el informe: ajustar solo esas referencias y mantener el resto del contenido.
+
+**Qué hizo la IA**
+- Desempate:
+  - `Store.listUnits` entrega el inventario en orden de registro (`ORDER BY rowid`);
+  - la selección ya no desempata por id: `sort` es estable y conserva ese orden.
+- `registrarDonacion`: una donación vencida se guarda como "descartada", con el motivo en su historial. La descripción de `POST /donaciones` en Swagger también se actualizó.
+- Agregó en `src/server.ts` comentarios con las tres formas de cambiar el reloj: `DEMO_INICIO`, `POST /demo/reloj` y `RELOJ=sistema`.
+- Pruebas: se actualizaron 2 y se agregaron 2 (desempate por orden de registro y donación vencida registrada como descartada). Ahora son 120, todas en verde.
+- Prueba de mutación: se volvió a ordenar por id a propósito y la prueba del desempate falló. Después se restauró el código.
+- Con los datos reales no cambia ningún resultado, porque `unidades.csv` ya viene ordenado por id.
+- Ajustó los textos de `CLAUDE.md`, `README.md`, el informe, las pruebas y este registro para que describan solo el proyecto (por ejemplo, "caso clave" y "preguntas frecuentes"). En el sentido técnico de protecciones contra la doble reserva, ahora se dice "protecciones".
+- Actualizó `README.md`, `CLAUDE.md` y la sección 9 del informe con las decisiones confirmadas, y volvió a generar el PDF.

@@ -14,7 +14,7 @@ import { CARGA_INICIAL_VENCE_EN } from '../../src/infrastructure/seed.ts';
 // Fábricas de contexto y unidades.
 import { crearContexto, gr } from '../support.ts';
 
-describe('restricciones de la base de datos (segunda línea de defensa)', () => {
+describe('restricciones de la base de datos (segunda línea de protección)', () => {
   it('el registro de cambios de estado no se puede modificar ni borrar', () => {
     const { store } = crearContexto([gr('U-1', 'O+', '2026-12-10')]);
     // SQL directo, saltándose el código: los triggers lo impiden igual.
