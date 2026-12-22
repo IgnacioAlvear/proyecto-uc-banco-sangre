@@ -184,3 +184,23 @@ Regla de trabajo: Ignacio decide; la IA propone y ejecuta. Cada etapa parte con 
 
 **Qué decidió o verificó Ignacio**
 - Pidió los comentarios y que se subieran a GitHub (commit en la rama main del repositorio privado).
+
+---
+
+## 2026-12-22 — Pruebas comentadas e informe actualizado
+
+**Qué se pidió**
+- Comentar también las pruebas de `tests/` y actualizar el informe PDF.
+
+**Qué hizo la IA**
+- Comentó en español los 22 archivos de `tests/` y `vitest.config.ts`. Solo se agregaron comentarios.
+- Lo verificó con el mismo script de comparación: 0 diferencias de código. El chequeo de tipos no da errores y las 118 pruebas pasan.
+- Actualizó el informe (`informe/informe.html`) y volvió a generar el PDF (ahora 21 páginas):
+  - fecha de actualización;
+  - nueva parte "Después del cierre" en la sección 2: GitHub, código comentado y cómo se verificó;
+  - aviso en la guía de estudio de que todo el código está comentado;
+  - el repositorio en los anexos.
+- La sección 9 (decisiones por confirmar) no se modificó: sigue pendiente de la revisión de Ignacio.
+
+**Qué decidió o verificó Ignacio**
+- Pidió comentar las pruebas y actualizar el PDF.

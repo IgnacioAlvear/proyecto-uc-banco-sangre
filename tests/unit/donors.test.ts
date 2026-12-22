@@ -1,10 +1,16 @@
+// Funciones de Vitest.
 import { describe, expect, it } from 'vitest';
+// Caso de uso (renombrado a `convocar` para no confundirlo con la función de dominio).
 import { donantesAConvocar as convocar } from '../../src/application/alerts.ts';
 import { parseCalendarDate } from '../../src/domain/calendarDate.ts';
+// Funciones de dominio que se prueban (R8).
 import { donantesAConvocar, esElegible } from '../../src/domain/donors.ts';
+// Datos reales de docs/.
 import { loadDonantes, loadUmbrales, loadUnidades } from '../../src/infrastructure/loaders/loadDocs.ts';
+// Fábricas de contexto y donantes.
 import { crearContexto, donante } from '../support.ts';
 
+// Fecha de referencia.
 const HOY = parseCalendarDate('2026-12-16');
 
 describe('R8 elegibilidad de donantes', () => {
@@ -26,6 +32,7 @@ describe('R8 elegibilidad de donantes', () => {
       'O-',
       HOY,
     );
+    // Resultado como "id:días sin donar"; D-2 antes que D-10 por orden numérico.
     expect(lista.map((x) => `${x.donante_id}:${x.dias_sin_donar}`)).toEqual(['D-1:198', 'D-2:137', 'D-10:137']);
   });
 
@@ -41,11 +48,14 @@ describe('R8 elegibilidad de donantes', () => {
 });
 
 describe('donantesAConvocar (caso de uso)', () => {
+  // Umbrales oficiales.
   const umbrales = loadUmbrales();
 
   it('sin grupo: una lista por cada grupo en alerta de stock', () => {
+    // Base con las unidades y los donantes reales.
     const ctx = crearContexto(loadUnidades(), '2026-12-16T10:00', loadDonantes());
     const convocatoria = convocar(ctx, umbrales);
+    // Un grupo por cada alerta de stock, con la cantidad de donantes a llamar.
     expect(convocatoria.map((c) => `${c.grupo}:${c.donantes.length}`)).toEqual([
       'O-:5',
       'A-:4',
@@ -54,13 +64,16 @@ describe('donantesAConvocar (caso de uso)', () => {
       'AB-:1',
       'AB+:1',
     ]);
+    // Todos esos grupos están en alerta.
     expect(convocatoria.every((c) => c.en_alerta)).toBe(true);
   });
 
   it('con un grupo que no está en alerta: lo lista e indica en_alerta = false', () => {
     const ctx = crearContexto(loadUnidades(), '2026-12-16T10:00', loadDonantes());
+    // Se pide O+, que tiene stock suficiente.
     const [o] = convocar(ctx, umbrales, 'O+');
     expect(o).toMatchObject({ grupo: 'O+', en_alerta: false });
+    // Igual se listan sus 19 donantes elegibles.
     expect(o?.donantes).toHaveLength(19);
   });
 });

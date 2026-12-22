@@ -1,5 +1,8 @@
+// Funciones de Vitest.
 import { describe, expect, it } from 'vitest';
+// Atajo d('AAAA-MM-DD') para fechas validadas.
 import { parseCalendarDate as d } from '../../src/domain/calendarDate.ts';
+// Funciones de vencimiento que se prueban (R1).
 import {
   VIDA_UTIL_DIAS,
   daysUntilExpiry,
@@ -10,10 +13,12 @@ import {
 
 describe('R1 vida útil y vencimiento', () => {
   it('vida útil por componente según el enunciado', () => {
+    // 42, 5 y 365 días.
     expect(VIDA_UTIL_DIAS).toEqual({ globulos_rojos: 42, plaquetas: 5, plasma: 365 });
   });
 
   it('vencimiento = extracción + vida útil', () => {
+    // Un caso por componente.
     expect(expiryDate('globulos_rojos', d('2026-11-05'))).toBe('2026-12-17');
     expect(expiryDate('plaquetas', d('2026-12-12'))).toBe('2026-12-17');
     expect(expiryDate('plasma', d('2026-10-12'))).toBe('2027-10-12');
@@ -35,6 +40,7 @@ describe('R1 vida útil y vencimiento', () => {
   });
 
   it('withExpiry calcula el vencimiento de una unidad registrada', () => {
+    // Entra una unidad con fecha de extracción...
     expect(
       withExpiry({
         unidad_id: 'U-501',
@@ -43,6 +49,7 @@ describe('R1 vida útil y vencimiento', () => {
         fecha_extraccion: d('2026-11-01'),
         estado: 'disponible',
       }),
+    // ...y sale con su fecha de vencimiento (01-11 + 42 = 13-12).
     ).toEqual({
       unidad_id: 'U-501',
       grupo: 'O+',

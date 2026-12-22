@@ -69,7 +69,7 @@
   </div>
   <div class="meta">
     Autor: Ignacio · Entrega y defensa (Build Day): martes 22-12-2026<br>
-    Informe generado el 19-12-2026 · Datos 100 % ficticios · Fecha de referencia de los datos: 16-12-2026<br>
+    Informe generado el 19-12-2026 y actualizado el 22-12-2026 · Datos 100 % ficticios · Fecha de referencia de los datos: 16-12-2026<br>
     Proyecto: <code>d:\Proyectos\Banco_Sangre</code>
   </div>
 </div>
@@ -194,6 +194,16 @@
     <li><b>Recomendación de pedido</b> (<code>GET /recomendacion-pedido</code>), verificada contra un cálculo hecho a mano.</li>
     <li>README completo, mensajes de validación en español y este informe.</li>
   </ul>
+
+  <h3>Después del cierre — Código comentado y GitHub (21 y 22-12)</h3>
+  <ul>
+    <li><b>Repositorio privado en GitHub:</b> <code>proyecto-uc-banco-sangre</code>, con todo el proyecto.</li>
+    <li><b>Todo el código está comentado en español</b>, línea por línea o por grupo de líneas: los 31 archivos de <code>src/</code>, las 22 pruebas de <code>tests/</code> y <code>vitest.config.ts</code>. Cada comentario dice qué hace ese código y, cuando corresponde, qué regla (R1–R8) o decisión aplica.</li>
+    <li>El esquema SQL de <code>db.ts</code> se explica en un comentario aparte, encima del SQL, para no modificar el esquema.</li>
+  </ul>
+  <div class="caja ok">
+    <p><b>¿Cómo sabemos que los comentarios no cambiaron nada?</b> Un script comparó cada archivo con su versión anterior, ignorando comentarios y espacios: 0 diferencias de código. Para comprobar que el script sí detecta cambios, se cambió <code>&gt;</code> por <code>&gt;=</code> a propósito y lo marcó. Además, el chequeo de tipos no da errores y las 118 pruebas siguen pasando.</p>
+  </div>
 
   <div class="caja ok">
     <p><b>¿Cómo sabemos que las pruebas sirven?</b> En cada etapa se “rompió a propósito” una regla clave y se comprobó que las pruebas fallaban. Por ejemplo: cambiar <code>&gt;</code> por <code>&gt;=</code> en el vencimiento, invertir el orden de preferencia, quitar el candado de la transacción o cambiar el límite de 90 días. Después se restauró el código. Esto se llama <i>prueba de mutación</i>, y es un buen argumento para la defensa.</p>
@@ -431,6 +441,7 @@ npm run dev           # levanta la API</pre>
   <h2>7. Guía de estudio</h2>
 
   <h3>Orden de lectura del código (de lo simple a lo complejo)</h3>
+  <div class="caja info"><p><b>Todo el código está comentado en español.</b> Lee cada archivo con sus comentarios. En las pruebas, cada <code>expect</code> tiene explicado qué comprueba: sirve para repasar las reglas con ejemplos concretos.</p></div>
   <table>
     <tr><th>#</th><th>Archivo</th><th>Qué entender</th><th>Tiempo</th></tr>
     <tr><td>1</td><td><code>docs/enunciado.txt.txt</code></td><td>Las reglas R1–R8 y los CA1–CA7, de memoria.</td><td>20 min</td></tr>
@@ -614,9 +625,10 @@ npm run dev           # levanta la API</pre>
     <li><code>USO_IA.md</code>: registro detallado del uso de IA, etapa por etapa.</li>
     <li><code>CLAUDE.md</code>: instrucciones del proyecto para la IA y registro de decisiones.</li>
     <li><code>informe/informe.html</code>: fuente de este PDF.</li>
+    <li>Repositorio privado en GitHub: <code>github.com/IgnacioAlvear/proyecto-uc-banco-sangre</code>.</li>
   </ul>
 
-  <p class="pie">Banco de sangre · Informe generado el 19-12-2026 · Datos 100 % ficticios.</p>
+  <p class="pie">Banco de sangre · Informe generado el 19-12-2026 y actualizado el 22-12-2026 · Datos 100 % ficticios.</p>
 </div>
 
 </body>
