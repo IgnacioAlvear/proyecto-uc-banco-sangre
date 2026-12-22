@@ -1,0 +1,6 @@
+# Saltos de línea uniformes (LF) en el repositorio, en cualquier sistema operativo.
+* text=auto eol=lf
+
+# Archivos binarios: no tocar.
+*.pdf binary
+*.png binary

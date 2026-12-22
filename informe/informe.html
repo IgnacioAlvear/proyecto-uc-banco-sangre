@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Banco de sangre — Informe del proyecto, guía de uso y guía de estudio</title>
+<style>
+  @page { size: A4; margin: 18mm 16mm 18mm 16mm; }
+  :root { --rojo: #b3261e; --rojo-suave: #fbeaea; --gris: #5f6368; --borde: #dadce0; --azul: #1a5fb4; --verde: #1e7d32; --ambar: #8a5a00; }
+  * { box-sizing: border-box; }
+  body { font-family: "Segoe UI", Calibri, Arial, sans-serif; font-size: 10.5pt; line-height: 1.5; color: #202124; margin: 0; }
+  h1 { font-size: 22pt; color: var(--rojo); margin: 0 0 6pt; line-height: 1.2; }
+  h2 { font-size: 16pt; color: var(--rojo); border-bottom: 2px solid var(--rojo); padding-bottom: 3pt; margin: 0 0 10pt; }
+  h3 { font-size: 12.5pt; color: #202124; margin: 16pt 0 6pt; }
+  h4 { font-size: 11pt; margin: 12pt 0 4pt; color: var(--azul); }
+  p { margin: 0 0 7pt; }
+  ul, ol { margin: 0 0 8pt; padding-left: 18pt; }
+  li { margin-bottom: 3pt; }
+  code { font-family: Consolas, "Cascadia Mono", monospace; font-size: 9pt; background: #f1f3f4; padding: 0 3pt; border-radius: 3px; }
+  pre { font-family: Consolas, "Cascadia Mono", monospace; font-size: 8.6pt; background: #f8f9fa; border: 1px solid var(--borde); border-left: 3px solid var(--azul); padding: 6pt 8pt; margin: 4pt 0 8pt; white-space: pre-wrap; word-break: break-word; page-break-inside: avoid; }
+  table { border-collapse: collapse; width: 100%; margin: 4pt 0 10pt; font-size: 9.4pt; page-break-inside: auto; }
+  tr { page-break-inside: avoid; }
+  th { background: var(--rojo); color: white; text-align: left; padding: 4pt 6pt; font-weight: 600; }
+  td { border-bottom: 1px solid var(--borde); padding: 4pt 6pt; vertical-align: top; }
+  tr:nth-child(even) td { background: #fafafa; }
+  .seccion { page-break-before: always; }
+  .portada { height: 255mm; display: flex; flex-direction: column; justify-content: center; }
+  .portada .sub { font-size: 13pt; color: var(--gris); margin-bottom: 24pt; }
+  .portada .meta { font-size: 10.5pt; color: var(--gris); border-top: 1px solid var(--borde); padding-top: 10pt; margin-top: 30pt; }
+  .gota { width: 46px; height: 46px; background: var(--rojo); border-radius: 0 50% 50% 50%; transform: rotate(45deg); margin-bottom: 22pt; }
+  .caja { border-radius: 6px; padding: 8pt 10pt; margin: 6pt 0 10pt; page-break-inside: avoid; }
+  .clave { background: var(--rojo-suave); border-left: 4px solid var(--rojo); }
+  .info { background: #e8f0fe; border-left: 4px solid var(--azul); }
+  .ok { background: #e6f4ea; border-left: 4px solid var(--verde); }
+  .aviso { background: #fef7e0; border-left: 4px solid var(--ambar); }
+  .caja p:last-child, .caja ul:last-child { margin-bottom: 0; }
+  .paso { border: 1px solid var(--borde); border-radius: 6px; padding: 7pt 10pt 4pt; margin: 0 0 8pt; page-break-inside: avoid; }
+  .paso .num { display: inline-block; background: var(--rojo); color: white; font-weight: 700; border-radius: 50%; width: 20px; height: 20px; text-align: center; line-height: 20px; font-size: 9pt; margin-right: 6pt; }
+  .paso .titulo { font-weight: 700; font-size: 11pt; }
+  .ruta { font-family: Consolas, monospace; font-weight: 700; font-size: 9.5pt; }
+  .get { color: var(--azul); } .post { color: var(--verde); }
+  .espera { color: var(--gris); font-size: 9.6pt; }
+  .kpis { display: flex; gap: 8pt; margin: 8pt 0 12pt; }
+  .kpi { flex: 1; border: 1px solid var(--borde); border-radius: 6px; padding: 6pt 8pt; text-align: center; }
+  .kpi b { display: block; font-size: 18pt; color: var(--rojo); line-height: 1.2; }
+  .kpi span { font-size: 8.8pt; color: var(--gris); }
+  .qa { margin-bottom: 8pt; page-break-inside: avoid; }
+  .qa .q { font-weight: 700; color: var(--rojo); }
+  .qa .a { margin-left: 10pt; }
+  .toc ol { columns: 1; }
+  .toc li { margin-bottom: 4pt; }
+  .check li { list-style: none; margin-left: -14pt; }
+  .check li::before { content: "☐  "; color: var(--rojo); font-weight: 700; }
+  svg text { font-family: "Segoe UI", Arial, sans-serif; }
+  .pie { color: var(--gris); font-size: 8.8pt; }
+</style>
+</head>
+<body>
+
+<!-- ============================ PORTADA ============================ -->
+<div class="portada">
+  <div class="gota"></div>
+  <h1>Banco de sangre<br>“que no se venza ni falte”</h1>
+  <div class="sub">Informe del proyecto · Guía de uso en Swagger · Guía de estudio para la defensa</div>
+  <div class="kpis">
+    <div class="kpi"><b>8</b><span>reglas de negocio (R1–R8)</span></div>
+    <div class="kpi"><b>7/7</b><span>criterios de aceptación</span></div>
+    <div class="kpi"><b>118</b><span>pruebas automáticas en verde</span></div>
+    <div class="kpi"><b>3/3</b><span>extras que suman</span></div>
+  </div>
+  <div class="meta">
+    Autor: Ignacio · Entrega y defensa (Build Day): martes 22-12-2026<br>
+    Informe generado el 19-12-2026 · Datos 100 % ficticios · Fecha de referencia de los datos: 16-12-2026<br>
+    Proyecto: <code>d:\Proyectos\Banco_Sangre</code>
+  </div>
+</div>
+
+<!-- ============================ ÍNDICE ============================ -->
+<div class="seccion toc">
+  <h2>Contenido</h2>
+  <ol>
+    <li><b>Resumen en una página</b>: qué es, qué cumple, cifras clave.</li>
+    <li><b>Lo que se hizo, etapa por etapa</b>: qué, por qué y qué errores encontraron las pruebas.</li>
+    <li><b>Cómo funciona por dentro</b>: capas, estados y el camino de una solicitud.</li>
+    <li><b>Cómo ponerlo en marcha</b>: comandos y problemas comunes.</li>
+    <li><b>Tutorial paso a paso en Swagger</b>: 20 pasos con lo que vas a ver.</li>
+    <li><b>Guion de demo de 5 minutos</b> para la defensa.</li>
+    <li><b>Guía de estudio</b>: orden de lectura, conceptos clave y plan para el 20 y el 21 de diciembre.</li>
+    <li><b>Preguntas probables de la defensa, con respuestas.</b></li>
+    <li><b>Decisiones que debes confirmar y poder defender como tuyas.</b></li>
+    <li><b>Anexos</b>: rutas de la API, reglas y archivos, pruebas y comandos.</li>
+  </ol>
+  <div class="caja info">
+    <p><b>Cómo usar este informe.</b> Lee primero las secciones 1 a 3 para entender el proyecto. Después haz el tutorial de la sección 5 con el servidor encendido: es la mejor forma de aprenderlo. Usa las secciones 6 a 9 para preparar la defensa.</p>
+  </div>
+</div>
+
+<!-- ============================ 1. RESUMEN ============================ -->
+<div class="seccion">
+  <h2>1. Resumen en una página</h2>
+  <p><b>El problema.</b> Un banco de sangre ficticio controla su inventario en planillas. Algunas unidades se vencen sin usarse mientras otro grupo se acaba, a veces se usa sangre O negativo cuando el paciente podía recibir otra, las alertas llegan tarde y no se sabe a quién convocar a donar.</p>
+  <p><b>La solución.</b> Un servicio (API) que:</p>
+  <ul>
+    <li><b>registra donaciones</b> y calcula su vencimiento (R1);</li>
+    <li><b>reserva la unidad correcta</b> para cada solicitud, respetando la compatibilidad (R3) y un orden que cuida la O negativo (R4);</li>
+    <li><b>descarta lo vencido</b> automáticamente y nunca lo entrega (R5);</li>
+    <li><b>no reserva dos veces</b>, ni por una solicitud repetida ni por dos solicitudes al mismo tiempo (R6);</li>
+    <li><b>avisa</b> de las unidades por vencer y de los grupos con poco stock (R7);</li>
+    <li>dice <b>a qué donantes convocar</b> (R8).</li>
+  </ul>
+
+  <h3>Qué cumple</h3>
+  <table>
+    <tr><th>Entregable del enunciado</th><th>Estado</th><th>Dónde</th></tr>
+    <tr><td>API, librería o servicio</td><td>✔ API HTTP (Fastify) con Swagger</td><td><code>src/</code> · http://localhost:3000/docs</td></tr>
+    <tr><td>Pruebas de los criterios de aceptación</td><td>✔ CA1–CA7, leyendo el JSON oficial</td><td><code>tests/acceptance/</code></td></tr>
+    <tr><td>README con modelo de estados, decisiones y uso de IA</td><td>✔</td><td><code>README.md</code> · <code>USO_IA.md</code></td></tr>
+    <tr><td>Extra: registro de cada cambio de estado</td><td>✔ tabla que no se puede editar ni borrar</td><td><code>GET /unidades/{id}</code></td></tr>
+    <tr><td>Extra: prueba de dos solicitudes simultáneas</td><td>✔ hilos en paralelo de verdad</td><td><code>tests/concurrency/</code></td></tr>
+    <tr><td>Extra: cuántas unidades pedir esta semana</td><td>✔ 54 unidades al 16-12</td><td><code>GET /recomendacion-pedido</code></td></tr>
+  </table>
+
+  <h3>Cifras clave con los datos reales (al 16-12-2026)</h3>
+  <ul>
+    <li>200 unidades, 80 donantes y 40 líneas de solicitudes (35 únicas y 5 repetidas a propósito).</li>
+    <li><b>6 de 8 grupos ya están bajo su umbral:</b> O- 9/10, A- 6/8, B- 3/4, B+ 7/10, AB- 0/2 y AB+ 2/4.</li>
+    <li><b>14 unidades por vencer</b>: 7 vencen hoy.</li>
+    <li>Al procesar las 40 solicitudes: 34 reservadas, 1 en espera (REQ-0031, O-) y 9 unidades vencidas descartadas.</li>
+    <li>Recomendación de pedido: <b>54 unidades</b> (O- 6, O+ 6, A- 4, A+ 11, B- 9, B+ 8, AB- 3, AB+ 7).</li>
+  </ul>
+
+  <div class="caja clave">
+    <p><b>La respuesta a la pregunta de la defensa en una frase:</b> “Si piden 30 O- y hay 12, el sistema no reserva ninguna. Responde que faltan 18, explica el motivo y deja la solicitud en espera, para que el encargado decida con información: reintentar cuando lleguen donaciones, aceptar las 12 o cancelar. Al mismo tiempo, la alerta de stock muestra esa demanda y el sistema entrega a qué donantes O- llamar.”</p>
+  </div>
+</div>
+
+<!-- ============================ 2. ETAPAS ============================ -->
+<div class="seccion">
+  <h2>2. Lo que se hizo, etapa por etapa</h2>
+
+  <h3>Revisión inicial (antes de programar)</h3>
+  <p>Se leyeron CLAUDE.md y todos los archivos de <code>docs/</code> buscando contradicciones. Hallazgos principales:</p>
+  <ul>
+    <li><b>El registro de uso de IA estaba dentro de <code>docs/</code></b>, que es de solo lectura. Tú lo corregiste: ahora va en la raíz.</li>
+    <li><b>Los datos no traen hora de vencimiento</b> (solo la fecha de extracción). Esto obligó a decidir si una unidad se puede usar el día que vence (decisión 2).</li>
+    <li><b>Las 14 unidades “reservada” del CSV no dicen para qué solicitud son</b> ni desde cuándo (decisión 8).</li>
+    <li><b>Las solicitudes repetidas solo difieren en la hora del envío</b> (por ejemplo 08:48 y 08:50). Esto influyó en cómo se compara un pedido repetido.</li>
+    <li>CA7: el CSV tiene otros donantes O- elegibles, así que la prueba usa solo D-10 y D-11.</li>
+  </ul>
+
+  <h3>Etapa 1 — Base</h3>
+  <ul>
+    <li>Proyecto TypeScript en modo estricto, con Vitest y Zod.</li>
+    <li><b>Fechas como texto AAAA-MM-DD</b>, calculadas por “número de día”. Así se evita que el 17-12 se transforme en el 16-12 a las 21:00 por la zona horaria.</li>
+    <li><b>Reloj inyectable</b> con dos funciones: <code>today()</code> para los vencimientos y <code>now()</code> para la regla de 24 h. En pruebas y en la demo, hoy es el 16-12.</li>
+    <li><b>Carga validada de <code>docs/</code>:</b> si una fila viene mal, el error dice el archivo, la línea y el campo. Además se verifican los códigos de la Norma 231.</li>
+  </ul>
+
+  <h3>Etapa 2 — Dominio (R1–R4, CA1–CA4)</h3>
+  <ul>
+    <li>Cuatro módulos de <b>lógica pura</b>: vencimiento, estados, compatibilidad y selección.</li>
+    <li>La tabla de compatibilidad 8×8 (64 casos) está escrita a mano desde el enunciado, para que la prueba sea independiente del código.</li>
+    <li>Con datos reales: el receptor B+ recibe primero U-1021, que vence hoy (decisión 2), y un pedido de 30 O- encuentra solo 9 usables.</li>
+  </ul>
+
+  <h3>Etapa 3 — Reservas (R5, R6, CA5, CA6, concurrencia)</h3>
+  <ul>
+    <li><b>SQLite con 4 tablas.</b> Las reglas clave también están como restricciones de la base de datos: una sola reserva activa por unidad, las reservas sin solicitud solo pueden venir de la carga inicial y el registro de cambios no se puede modificar.</li>
+    <li><b>Casos de uso</b>, cada uno en una transacción: solicitar, reintentar, aceptar parcial, cancelar, registrar donación, transfundir y descartar.</li>
+    <li><b>Vencimiento lazy:</b> antes de cada operación se descartan las unidades vencidas y se liberan las reservas vencidas.</li>
+  </ul>
+  <div class="caja aviso">
+    <p><b>Error que encontraron las pruebas:</b> al rechazar la transfusión de una unidad vencida, el error deshacía también el descarte, y la unidad volvía a quedar “reservada” (no cumplía R5). <b>Corrección:</b> un rechazo de negocio conserva el mantenimiento; un error inesperado deshace todo (<code>src/application/transaction.ts</code>).</p>
+  </div>
+
+  <h3>Etapa 4 — Alertas y donantes (R7, R8, CA7)</h3>
+  <ul>
+    <li>Alertas de vencimiento (≤3 días; ≤1 día para plaquetas; incluye reservadas) y de stock (estrictamente bajo el umbral).</li>
+    <li>Donantes: elegibles con ≥90 días sin donar y no diferidos, ordenados por quién lleva más tiempo sin donar.</li>
+    <li><b>Extra:</b> la alerta de stock muestra la demanda que espera en la cola del encargado.</li>
+  </ul>
+
+  <h3>Etapa 5 — API con Swagger</h3>
+  <ul>
+    <li>Fastify + Swagger UI. Zod valida la entrada y, desde los mismos esquemas, genera la documentación.</li>
+    <li>Errores de negocio traducidos a códigos HTTP: 400, 404, 409 y 422.</li>
+    <li><b>Rutas de demo</b> para adelantar el reloj y cargar las solicitudes de <code>docs/</code>.</li>
+  </ul>
+  <div class="caja aviso">
+    <p><b>Error que encontraron las pruebas:</b> <code>transfundir</code> respondía distinto según <i>cuándo</i> había corrido el mantenimiento. <b>Corrección:</b> ahora decide mirando el estado guardado. El vencimiento lazy es invisible para quien usa la API.</p>
+  </div>
+
+  <h3>Etapa 6 — Cierre</h3>
+  <ul>
+    <li><b>Recomendación de pedido</b> (<code>GET /recomendacion-pedido</code>), verificada contra un cálculo hecho a mano.</li>
+    <li>README completo, mensajes de validación en español y este informe.</li>
+  </ul>
+
+  <div class="caja ok">
+    <p><b>¿Cómo sabemos que las pruebas sirven?</b> En cada etapa se “rompió a propósito” una regla clave y se comprobó que las pruebas fallaban. Por ejemplo: cambiar <code>&gt;</code> por <code>&gt;=</code> en el vencimiento, invertir el orden de preferencia, quitar el candado de la transacción o cambiar el límite de 90 días. Después se restauró el código. Esto se llama <i>prueba de mutación</i>, y es un buen argumento para la defensa.</p>
+  </div>
+</div>
+
+<!-- ============================ 3. POR DENTRO ============================ -->
+<div class="seccion">
+  <h2>3. Cómo funciona por dentro</h2>
+
+  <h3>Las cuatro capas</h3>
+  <table>
+    <tr><th>Capa</th><th>Carpeta</th><th>Qué hace</th><th>Analogía</th></tr>
+    <tr><td><b>Dominio</b></td><td><code>src/domain/</code></td><td>Las reglas puras: vencimiento, compatibilidad, orden de preferencia, alertas y donantes. No sabe de bases de datos ni de internet.</td><td>El manual de procedimientos del banco.</td></tr>
+    <tr><td><b>Aplicación</b></td><td><code>src/application/</code></td><td>Los casos de uso (“solicitar”, “transfundir”…). Junta reglas y datos dentro de una transacción.</td><td>El tecnólogo que sigue el manual.</td></tr>
+    <tr><td><b>Infraestructura</b></td><td><code>src/infrastructure/</code></td><td>SQLite, el repositorio con todo el SQL y la carga de <code>docs/</code>.</td><td>El refrigerador y el archivo de fichas.</td></tr>
+    <tr><td><b>API</b></td><td><code>src/api/</code></td><td>Traduce HTTP ↔ casos de uso; valida la entrada; Swagger.</td><td>La ventanilla de atención.</td></tr>
+  </table>
+  <p><b>Por qué así:</b> las reglas se prueban solas, sin base de datos, y son rápidas de verificar. Si mañana cambia la base de datos o la API, las reglas no se tocan.</p>
+
+  <h3>Estados de una unidad (R2)</h3>
+  <svg width="100%" viewBox="0 0 720 270" xmlns="http://www.w3.org/2000/svg">
+    <defs><marker id="f" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5f6368"/></marker></defs>
+    <g font-size="13" text-anchor="middle">
+      <rect x="40" y="60" width="140" height="44" rx="8" fill="#e6f4ea" stroke="#1e7d32"/><text x="110" y="87" font-weight="700">disponible</text>
+      <rect x="300" y="60" width="140" height="44" rx="8" fill="#e8f0fe" stroke="#1a5fb4"/><text x="370" y="87" font-weight="700">reservada</text>
+      <rect x="560" y="60" width="140" height="44" rx="8" fill="#f1f3f4" stroke="#5f6368"/><text x="630" y="87" font-weight="700">transfundida</text>
+      <rect x="300" y="205" width="140" height="44" rx="8" fill="#fbeaea" stroke="#b3261e"/><text x="370" y="232" font-weight="700">descartada</text>
+    </g>
+    <g stroke="#5f6368" stroke-width="1.6" fill="none" marker-end="url(#f)">
+      <line x1="180" y1="92" x2="298" y2="92"/>
+      <path d="M300,68 Q240,22 182,68"/>
+      <line x1="440" y1="82" x2="558" y2="82"/>
+      <line x1="120" y1="104" x2="298" y2="215"/>
+      <line x1="370" y1="104" x2="370" y2="203"/>
+    </g>
+    <g font-size="11.5" fill="#202124" text-anchor="middle">
+      <text x="240" y="110">reservar</text>
+      <text x="240" y="30">24 h sin usarse</text>
+      <text x="500" y="74">transfundir</text>
+      <text x="168" y="178">vencida o baja</text>
+      <text x="424" y="160">vencida o baja</text>
+    </g>
+    <text x="630" y="130" font-size="10.5" fill="#5f6368" text-anchor="middle">transfundida y descartada</text>
+    <text x="630" y="145" font-size="10.5" fill="#5f6368" text-anchor="middle">son finales: de ahí no se sale</text>
+  </svg>
+  <p>Cualquier otro cambio se rechaza con dos defensas: la tabla de transiciones (<code>unitState.ts</code>) y el UPDATE, que solo cambia la fila si la unidad sigue en el estado esperado.</p>
+
+  <h3>Estados de una solicitud</h3>
+  <table>
+    <tr><th>Estado</th><th>Cuándo</th><th>Qué ve el médico</th></tr>
+    <tr><td><code>reservada</code></td><td>Alcanzaron las unidades y se reservaron todas.</td><td>reservada</td></tr>
+    <tr><td><code>en_espera</code></td><td>No alcanzaron: no se reservó ninguna; espera al encargado.</td><td>rechazada + motivo</td></tr>
+    <tr><td><code>reservada_parcial</code></td><td>El encargado autorizó reservar lo que había.</td><td>reservada</td></tr>
+    <tr><td><code>cancelada</code></td><td>El encargado la cerró.</td><td>cancelada</td></tr>
+    <tr><td><code>expirada</code></td><td>Sus reservas vencieron sin usarse (24 h).</td><td>expirada</td></tr>
+    <tr><td><code>rechazada</code></td><td>Pidió plaquetas o plasma (fuera de alcance).</td><td>rechazada</td></tr>
+  </table>
+
+  <h3>El camino de una solicitud (<code>POST /solicitudes</code>)</h3>
+  <ol>
+    <li><b>Validar</b> la entrada con Zod. Si algo viene mal → 400, con el detalle de cada campo.</li>
+    <li><b>Abrir una transacción IMMEDIATE:</b> toma el candado de escritura, así que nadie más reserva mientras tanto.</li>
+    <li><b>Mantenimiento lazy:</b> descarta las vencidas (R5) y libera las reservas de más de 24 h (R2) y las de la carga inicial cuando ya pasó el 16-12.</li>
+    <li><b>¿El <code>request_id</code> ya existe?</b> Con los mismos datos devuelve lo que ya se hizo (R6). Con otros datos → 409.</li>
+    <li><b>Seleccionar:</b> se quedan las unidades disponibles, compatibles (R3) y no vencidas, ordenadas por nivel (idéntico → compatible no O- → O-) y por vencimiento (R4).</li>
+    <li><b>¿Alcanzan?</b> Sí → reserva todas, cada una con un UPDATE condicional que debe cambiar exactamente 1 fila. No → no reserva ninguna y deja la solicitud <code>en_espera</code> con el motivo.</li>
+    <li><b>Registrar</b> cada cambio de estado en <code>unit_state_log</code>.</li>
+    <li><b>Cerrar la transacción.</b> Si algo inesperado falla, se deshace todo: nunca quedan reservas a medias.</li>
+  </ol>
+</div>
+
+<!-- ============================ 4. PUESTA EN MARCHA ============================ -->
+<div class="seccion">
+  <h2>4. Cómo ponerlo en marcha</h2>
+  <p>Abre una terminal en VS Code (<b>Terminal → New Terminal</b>) en la carpeta <code>Banco_Sangre</code>:</p>
+<pre>cd d:\Proyectos\Banco_Sangre
+npm install           # solo la primera vez (instala dependencias)
+npm test              # 118 pruebas → deben salir todas en verde
+npm run dev           # levanta la API</pre>
+  <p>Cuando aparezca <code>Swagger (probar la API): http://localhost:3000/docs</code>, abre esa dirección en el navegador.</p>
+
+  <table>
+    <tr><th>Comando</th><th>Para qué</th></tr>
+    <tr><td><code>npm run dev</code></td><td>API que se reinicia sola al guardar cambios (para trabajar).</td></tr>
+    <tr><td><code>npm start</code></td><td>API sin reinicio automático (para la demo de la defensa).</td></tr>
+    <tr><td><code>npm test</code></td><td>Corre todas las pruebas.</td></tr>
+    <tr><td><code>npm run typecheck</code></td><td>Revisa los tipos de TypeScript.</td></tr>
+    <tr><td><code>npm run demo:consola</code></td><td>Procesa las 40 solicitudes y muestra el resultado en la terminal, sin navegador.</td></tr>
+    <tr><td><b>Ctrl + C</b> en la terminal</td><td>Apaga el servidor.</td></tr>
+  </table>
+
+  <h3>Cosas que conviene saber</h3>
+  <ul>
+    <li><b>La base de datos vive en memoria:</b> cada vez que reinicias el servidor, todo vuelve al estado inicial de <code>docs/</code>. Es ideal para la demo: si algo sale raro, reinicias y partes de cero.</li>
+    <li><b>Modo demo:</b> el reloj parte el <b>16-12-2026 a las 08:00</b> y solo avanza cuando tú lo adelantas con <code>POST /demo/reloj</code>.</li>
+    <li>Para usar la fecha real: <code>$env:RELOJ='sistema'; npm start</code>. Con el reloj real, las rutas de demo desaparecen.</li>
+  </ul>
+
+  <h3>Problemas comunes</h3>
+  <table>
+    <tr><th>Síntoma</th><th>Causa probable</th><th>Solución</th></tr>
+    <tr><td>El navegador dice “no se puede acceder al sitio”.</td><td>El servidor está apagado.</td><td><code>npm start</code> y esperar el mensaje con la URL.</td></tr>
+    <tr><td><code>EADDRINUSE</code> al arrancar.</td><td>Ya hay un servidor usando el puerto 3000.</td><td>Cerrar la otra terminal, o usar <code>$env:PORT=3001; npm start</code>.</td></tr>
+    <tr><td>Los resultados no coinciden con este tutorial.</td><td>Ya hiciste otras pruebas antes, o adelantaste el reloj.</td><td>Reiniciar el servidor (Ctrl + C y <code>npm start</code>).</td></tr>
+    <tr><td><code>409 CONFLICTO_REQUEST_ID</code></td><td>Reusaste un <code>request_id</code> con datos distintos.</td><td>Usar un <code>request_id</code> nuevo. Es el comportamiento correcto (R6).</td></tr>
+  </table>
+</div>
+
+<!-- ============================ 5. TUTORIAL ============================ -->
+<div class="seccion">
+  <h2>5. Tutorial paso a paso en Swagger</h2>
+
+  <h3>Cómo se usa Swagger (una vez)</h3>
+  <ol>
+    <li>Abre <b>http://localhost:3000/docs</b>. Verás las rutas agrupadas en: Solicitudes, Unidades, Alertas y donantes, y Demo.</li>
+    <li>Haz clic sobre una ruta para abrirla. El color indica el tipo: <span class="get"><b>GET</b></span> (azul) consulta y no cambia nada; <span class="post"><b>POST</b></span> (verde) hace una acción.</li>
+    <li>Pulsa <b>“Try it out”</b> (arriba a la derecha de la ruta). Ahora puedes escribir en los campos.</li>
+    <li>Si la ruta pide un cuerpo (<i>Request body</i>), borra el ejemplo y <b>pega el JSON</b> de este tutorial.</li>
+    <li>Pulsa <b>“Execute”</b>. Más abajo, en <b>“Server response”</b>, verás el <b>código</b> (201, 200, 409…) y el <b>cuerpo</b> de la respuesta.</li>
+  </ol>
+  <div class="caja info"><p><b>Importante:</b> haz el tutorial <b>en orden</b> y <b>con el servidor recién iniciado</b>. Los resultados que se indican son los reales, verificados con los datos de <code>docs/</code>.</p></div>
+
+  <div class="paso"><span class="num">1</span><span class="titulo">Ver qué día es para el sistema</span><br>
+    <span class="ruta get">GET /demo/reloj</span> (grupo <i>Demo</i>)
+    <p class="espera">Verás: <code>"hoy": "2026-12-16"</code>, <code>"ahora": "2026-12-16T08:00:00.000Z"</code>.</p>
+    <p><b>Qué aprendes:</b> el sistema no usa la fecha del computador, usa un reloj inyectado. Por eso las pruebas y la demo siempre dan lo mismo.</p></div>
+
+  <div class="paso"><span class="num">2</span><span class="titulo">Ver las alertas (R7)</span><br>
+    <span class="ruta get">GET /alertas</span>
+    <p class="espera">Verás: <code>stock</code> con 6 grupos bajo su umbral (O- 9/10, A- 6/8, B- 3/4, B+ 7/10, AB- 0/2, AB+ 2/4) y <code>vencimiento</code> con 14 unidades. Las primeras dicen <code>"vence hoy"</code> (U-1021, U-1038, U-1084…).</p>
+    <p><b>Qué aprendes:</b> una unidad que vence hoy todavía se puede usar (decisión 2), pero se avisa. Al consultar, el sistema también descartó en silencio 9 unidades que ya estaban vencidas (vencimiento lazy).</p></div>
+
+  <div class="paso"><span class="num">3</span><span class="titulo">Ver cuánto pedir esta semana (extra)</span><br>
+    <span class="ruta get">GET /recomendacion-pedido</span>
+    <p class="espera">Verás: <code>"total_a_pedir": 54</code> y el detalle por grupo, con la fórmula <code>pedir = máx(0, umbral + demanda observada − stock disponible)</code>.</p></div>
+
+  <div class="paso"><span class="num">4</span><span class="titulo">Ver el inventario de O- (glóbulos rojos)</span><br>
+    <span class="ruta get">GET /unidades</span> · campos: <code>estado = disponible</code>, <code>grupo = O-</code>, <code>componente = globulos_rojos</code>
+    <p class="espera">Verás: 9 unidades. Sin el filtro de componente aparecen 13, porque se suman 4 de plasma y plaquetas O-.</p></div>
+
+  <div class="paso"><span class="num">5</span><span class="titulo">Solicitar 1 unidad para un receptor O+ (R3, R4)</span><br>
+    <span class="ruta post">POST /solicitudes</span> · cuerpo:
+<pre>{"request_id":"REQ-DEMO-1","establecimiento_deis":999003,"paciente_id":"PAC-900",
+ "tipo_identificador":7,"receptor_grupo":"O+","componente":"globulos_rojos","cantidad":1}</pre>
+    <p class="espera">Verás: código <b>201</b>, <code>"resultado": "reservada"</code>, <code>"unidades": ["U-1086"]</code>.</p>
+    <p><b>Qué aprendes:</b> U-1086 es O+ (grupo idéntico, nivel 1) y es la que <b>vence antes</b>: vence hoy. Así no se pierde.</p></div>
+
+  <div class="paso"><span class="num">6</span><span class="titulo">Enviar exactamente la misma solicitud otra vez (R6, CA5)</span><br>
+    <span class="ruta post">POST /solicitudes</span> · mismo cuerpo del paso 5
+    <p class="espera">Verás: código <b>200</b> (no 201), <code>"repetida": true</code> y las mismas unidades (U-1086). <b>No se reservó nada nuevo.</b></p></div>
+
+  <div class="paso"><span class="num">7</span><span class="titulo">Mismo request_id, pero con otros datos (decisión 4)</span><br>
+    <span class="ruta post">POST /solicitudes</span> · el cuerpo del paso 5 con <code>"cantidad":2</code>
+    <p class="espera">Verás: código <b>409</b>, <code>"error": "CONFLICTO_REQUEST_ID"</code>, con el mensaje <i>“ya existe con otros datos (cantidad)”</i>.</p></div>
+
+  <div class="paso"><span class="num">8</span><span class="titulo">La pregunta de la defensa: pedir 30 O- (decisión 3)</span><br>
+    <span class="ruta post">POST /solicitudes</span> · cuerpo:
+<pre>{"request_id":"REQ-DEMO-30","establecimiento_deis":999003,"paciente_id":"PAC-901",
+ "tipo_identificador":7,"receptor_grupo":"O-","componente":"globulos_rojos","cantidad":30}</pre>
+    <p class="espera">Verás: <code>"resultado": "rechazada"</code>, <code>"estado": "en_espera"</code>, <code>"motivo": "faltan_unidades"</code>, <code>"faltan": 21</code> y el mensaje <i>“faltan 21 de 30 unidades compatibles (hay 9); en espera de decisión del encargado”</i>.</p></div>
+
+  <div class="paso"><span class="num">9</span><span class="titulo">La cola del encargado y la alerta con demanda</span><br>
+    <span class="ruta get">GET /solicitudes/en-espera</span> → aparece <code>REQ-DEMO-30</code>.<br>
+    <span class="ruta get">GET /alertas</span> → el grupo O- ahora muestra <code>"solicitudes_en_espera": 1</code> y <code>"unidades_pedidas_en_espera": 30</code>.</div>
+
+  <div class="paso"><span class="num">10</span><span class="titulo">A quién convocar a donar (R8)</span><br>
+    <span class="ruta get">GET /donantes/convocar</span> · campo <code>grupo = O-</code>
+    <p class="espera">Verás: <code>"en_alerta": true</code> y 5 donantes en orden: D-63 (173 días sin donar), D-49 (170), D-57 (168), D-10 (97) y D-58 (94).</p>
+    <p><b>Qué aprendes:</b> D-11 no aparece porque lleva solo 76 días (CA7). Sin el campo <code>grupo</code>, entrega una lista por cada grupo en alerta.</p></div>
+
+  <div class="paso"><span class="num">11</span><span class="titulo">El encargado acepta lo que hay</span><br>
+    <span class="ruta post">POST /solicitudes/{id}/aceptar-parcial</span> · <code>id = REQ-DEMO-30</code>
+    <p class="espera">Verás: <code>"estado": "reservada_parcial"</code>, 9 unidades, <i>“reserva parcial autorizada por el encargado: 9 de 30”</i>.</p>
+    <p><b>Qué aprendes:</b> la reserva parcial existe, pero <b>solo por decisión humana</b>.</p></div>
+
+  <div class="paso"><span class="num">12</span><span class="titulo">Transfundir la unidad del paso 5</span><br>
+    <span class="ruta post">POST /unidades/{id}/transfundir</span> · <code>id = U-1086</code>
+    <p class="espera">Verás: <code>"estado": "transfundida"</code>.</p></div>
+
+  <div class="paso"><span class="num">13</span><span class="titulo">Ver el historial de la unidad (extra)</span><br>
+    <span class="ruta get">GET /unidades/{id}</span> · <code>id = U-1086</code>
+    <p class="espera">Verás en <code>historial</code>: ∅ → disponible (carga inicial), disponible → reservada (reserva), reservada → transfundida (transfusión).</p></div>
+
+  <div class="paso"><span class="num">14</span><span class="titulo">Registrar una donación (R1)</span><br>
+    <span class="ruta post">POST /donaciones</span> · cuerpo:
+<pre>{"unidad_id":"U-9001","grupo":"O-","componente":"globulos_rojos","fecha_extraccion":"2026-12-16"}</pre>
+    <p class="espera">Verás: código <b>201</b>, <code>"vence": "2027-01-27"</code> (42 días después) y <code>"estado": "disponible"</code>.</p></div>
+
+  <div class="paso"><span class="num">15</span><span class="titulo">Adelantar el reloj 24 horas</span><br>
+    <span class="ruta post">POST /demo/reloj</span> · cuerpo: <code>{"avanzar_horas": 24}</code>
+    <p class="espera">Verás: <code>"hoy": "2026-12-17"</code>.</p></div>
+
+  <div class="paso"><span class="num">16</span><span class="titulo">Las reservas no usadas vencieron (R2)</span><br>
+    <span class="ruta get">GET /solicitudes/{id}</span> · <code>id = REQ-DEMO-30</code> → <code>"estado": "expirada"</code>: <i>“la reserva venció sin usarse y las unidades volvieron a disponible”</i>.<br>
+    <span class="ruta get">GET /solicitudes/{id}</span> · <code>id = REQ-DEMO-1</code> → sigue <code>"reservada"</code> con U-1086, porque esa unidad <b>sí se usó</b>.</div>
+
+  <div class="paso"><span class="num">17</span><span class="titulo">Las reservas del CSV se cancelaron (decisión 8)</span><br>
+    <span class="ruta get">GET /unidades/{id}</span> · <code>id = U-1094</code>
+    <p class="espera">Verás: <code>"estado": "disponible"</code>; el último cambio dice <i>“reserva de la carga inicial cancelada: pasó el día 16-12 (decisión 8)”</i>.</p></div>
+
+  <div class="paso"><span class="num">18</span><span class="titulo">Intentar transfundir una unidad vencida (R5)</span><br>
+    <span class="ruta post">POST /unidades/{id}/transfundir</span> · <code>id = U-1084</code> (venció el 16-12)
+    <p class="espera">Verás: código <b>422</b>, <code>"error": "UNIDAD_VENCIDA"</code> y el mensaje <i>“venció el 2026-12-16: se descartó y no se puede transfundir (R5)”</i>.</p></div>
+
+  <div class="paso"><span class="num">19</span><span class="titulo">Validación de datos</span><br>
+    <span class="ruta post">POST /solicitudes</span> · el cuerpo del paso 5 con <code>"request_id":"MAL"</code>, <code>"receptor_grupo":"Z+"</code> y <code>"cantidad":0</code>
+    <p class="espera">Verás: código <b>400</b> y <code>detalles</code> campo por campo, en español (<i>“Opción inválida…”</i>, <i>“Demasiado pequeño…”</i>).</p></div>
+
+  <div class="paso"><span class="num">20</span><span class="titulo">(Opcional) Procesar las 40 solicitudes reales</span><br>
+    Reinicia el servidor y luego: <span class="ruta post">POST /demo/cargar-solicitudes</span>
+    <p class="espera">Verás 40 filas: 34 reservadas, 5 repetidas y REQ-0031 rechazada por falta de O-. Después, <code>GET /alertas</code> y <code>GET /solicitudes/en-espera</code> muestran el impacto.</p></div>
+</div>
+
+<!-- ============================ 6. GUION DEMO ============================ -->
+<div class="seccion">
+  <h2>6. Guion de demo de 5 minutos</h2>
+  <p>Antes de presentar: <b>reinicia el servidor</b> (<code>npm start</code>), deja Swagger abierto y ten los JSON de los pasos 5 y 8 copiados en un bloc de notas.</p>
+  <table>
+    <tr><th>Min</th><th>Qué haces</th><th>Qué dices</th></tr>
+    <tr><td>0:00</td><td>Muestras Swagger y <code>GET /demo/reloj</code>.</td><td>“Es una API. El reloj está fijo en el 16-12, la fecha de referencia de los datos, para que todo sea reproducible.”</td></tr>
+    <tr><td>0:30</td><td><code>GET /alertas</code></td><td>“Al partir ya hay 6 grupos bajo su umbral y 14 unidades por vencer. Las que vencen hoy se pueden usar todavía, y se avisa.”</td></tr>
+    <tr><td>1:15</td><td>Paso 5 (O+) y repetirlo (paso 6).</td><td>“Reserva la O+ que vence antes, para que no se pierda. Si el hospital reenvía la misma solicitud, no reserva dos veces: idempotencia por request_id.”</td></tr>
+    <tr><td>2:00</td><td>Paso 8 (30 O-).</td><td>“La pregunta de la defensa. No reservo a medias: respondo el motivo, faltan 21, y la solicitud queda en espera para que decida una persona.”</td></tr>
+    <tr><td>2:45</td><td><code>GET /alertas</code> (O-) y <code>GET /donantes/convocar?grupo=O-</code></td><td>“La alerta muestra esa demanda, y aquí está a quién llamar, primero quien lleva más tiempo sin donar.”</td></tr>
+    <tr><td>3:30</td><td><code>POST /demo/reloj</code> 24 h y luego <code>GET /unidades/U-1094</code></td><td>“Pasaron 24 horas: las reservas no usadas vuelven a disponible, y cada cambio queda en el historial.”</td></tr>
+    <tr><td>4:15</td><td>Paso 18 (transfundir U-1084).</td><td>“Una unidad vencida nunca se transfunde: se descarta y responde 422.”</td></tr>
+    <tr><td>4:40</td><td>Terminal: <code>npm test</code></td><td>“118 pruebas, incluidos los 7 criterios leídos del JSON oficial y una prueba con hilos en paralelo que compiten por la misma unidad.”</td></tr>
+  </table>
+  <div class="caja clave"><p><b>Si algo falla en vivo:</b> Ctrl + C, <code>npm start</code> y retomas. La base de datos en memoria vuelve al estado inicial, y eso es una ventaja.</p></div>
+</div>
+
+<!-- ============================ 7. GUÍA DE ESTUDIO ============================ -->
+<div class="seccion">
+  <h2>7. Guía de estudio</h2>
+
+  <h3>Orden de lectura del código (de lo simple a lo complejo)</h3>
+  <table>
+    <tr><th>#</th><th>Archivo</th><th>Qué entender</th><th>Tiempo</th></tr>
+    <tr><td>1</td><td><code>docs/enunciado.txt.txt</code></td><td>Las reglas R1–R8 y los CA1–CA7, de memoria.</td><td>20 min</td></tr>
+    <tr><td>2</td><td><code>README.md</code></td><td>La visión completa y las decisiones.</td><td>20 min</td></tr>
+    <tr><td>3</td><td><code>src/domain/expiry.ts</code>, <code>compatibility.ts</code></td><td>R1, R3 y la decisión 2 (<code>hoy &gt; vence</code>).</td><td>15 min</td></tr>
+    <tr><td>4</td><td><code>src/domain/selection.ts</code></td><td>R4: niveles 1/2/3 y desempate. Recorre CA2 a mano.</td><td>20 min</td></tr>
+    <tr><td>5</td><td><code>src/domain/unitState.ts</code></td><td>R2: la tabla de transiciones.</td><td>10 min</td></tr>
+    <tr><td>6</td><td><code>src/application/requests.ts</code> → <code>solicitar</code></td><td>El flujo completo (sección 3).</td><td>30 min</td></tr>
+    <tr><td>7</td><td><code>src/application/refreshInventory.ts</code>, <code>transaction.ts</code></td><td>Vencimiento lazy y por qué un rechazo conserva el descarte.</td><td>20 min</td></tr>
+    <tr><td>8</td><td><code>src/infrastructure/db.ts</code>, <code>store.ts</code> → <code>changeUnitState</code></td><td>Restricciones de la base de datos y el UPDATE condicional.</td><td>20 min</td></tr>
+    <tr><td>9</td><td><code>src/domain/alerts.ts</code>, <code>donors.ts</code>, <code>restock.ts</code></td><td>R7, R8 y el extra.</td><td>20 min</td></tr>
+    <tr><td>10</td><td><code>tests/acceptance/</code>, <code>tests/concurrency/</code></td><td>Cómo se prueba cada CA y la concurrencia.</td><td>25 min</td></tr>
+  </table>
+
+  <h3>Conceptos clave explicados simple</h3>
+  <h4>Transacción</h4>
+  <p>Un grupo de cambios que se hace <b>completo o no se hace</b>. Si al reservar 3 unidades falla la tercera, se deshacen las otras dos. Ejemplo: una transferencia bancaria, donde no puede salir la plata de una cuenta sin llegar a la otra.</p>
+  <h4>Idempotencia</h4>
+  <p>Hacer lo mismo dos veces tiene el mismo efecto que hacerlo una vez. Si el hospital reenvía la solicitud porque se cortó internet, no se reserva el doble. Se logra con el <code>request_id</code> único.</p>
+  <h4>Concurrencia y “condición de carrera”</h4>
+  <p>Dos solicitudes llegan al mismo tiempo, las dos “ven” la última O- libre y las dos la reservan. Se evita con tres defensas:</p>
+  <ol>
+    <li><b>Transacción IMMEDIATE:</b> toma el candado al empezar y atiende de a una.</li>
+    <li><b>UPDATE condicional:</b> “reserva solo si sigue disponible” y verifica que cambió exactamente 1 fila.</li>
+    <li><b>Índice único:</b> la base de datos prohíbe dos reservas activas para la misma unidad.</li>
+  </ol>
+  <h4>Vencimiento lazy (“perezoso”)</h4>
+  <p>En vez de un proceso que revise cada noche, el sistema revisa los vencimientos <b>justo antes de cada operación</b>. Así nunca decide con información vieja, y no depende de que un proceso programado haya corrido.</p>
+  <h4>Máquina de estados</h4>
+  <p>Una lista cerrada de estados y de los cambios permitidos entre ellos. Todo lo que no está en la lista se rechaza. Hace imposible, por ejemplo, “des-transfundir” una unidad.</p>
+  <h4>Reloj inyectable</h4>
+  <p>La lógica no pregunta la hora al computador: la recibe. Así las pruebas pueden decir “hoy es 16-12” o “pasaron 24 horas” y el resultado es siempre el mismo.</p>
+  <h4>Prueba de mutación</h4>
+  <p>Romper el código a propósito para comprobar que las pruebas lo detectan. Si nada falla, la prueba no servía.</p>
+
+  <h3>Plan de estudio</h3>
+  <table>
+    <tr><th>Día</th><th>Mañana</th><th>Tarde</th></tr>
+    <tr><td><b>Dom 20-12</b></td><td>Enunciado, README y secciones 1–3 de este informe. Archivos 1–5 del orden de lectura.</td><td>Tutorial completo (sección 5) con el servidor. Archivos 6–8. Explicar en voz alta el camino de una solicitud.</td></tr>
+    <tr><td><b>Lun 21-12</b></td><td>Archivos 9–10. Responder las preguntas de la sección 8 <b>sin mirar</b> y después comparar.</td><td>Ensayar el guion de 5 min dos veces, cronometrado. Revisar la sección 9 (decisiones) y confirmar cada una.</td></tr>
+    <tr><td><b>Mar 22-12</b></td><td colspan="2">Antes de presentar: <code>npm test</code>, <code>npm start</code>, Swagger abierto y los JSON listos.</td></tr>
+  </table>
+  <div class="caja info"><p><b>Técnica recomendada:</b> explica cada decisión como si se la contaras a alguien que no sabe programar. Si no puedes explicarla simple, vuelve al archivo correspondiente.</p></div>
+</div>
+
+<!-- ============================ 8. PREGUNTAS ============================ -->
+<div class="seccion">
+  <h2>8. Preguntas probables de la defensa, con respuestas</h2>
+
+  <div class="qa"><div class="q">1. ¿Qué pasa si un hospital pide 30 unidades de O negativo y solo hay 12?</div>
+  <div class="a">No se reserva ninguna. El sistema responde “rechazada: faltan 18 de 30 (hay 12)” y la solicitud queda en espera. La alerta de O- muestra esa demanda, y <code>/donantes/convocar</code> entrega a quién llamar. El encargado decide: reintentar, aceptar las 12 o cancelar. Así no se reparte a medias de forma automática ni se quita sangre a otros pacientes sin que lo decida una persona.</div></div>
+
+  <div class="qa"><div class="q">2. ¿Por qué no reservar automáticamente las 12?</div>
+  <div class="a">Porque 12 de 30 puede no servirle al paciente, y esas 12 quedarían bloqueadas para otros que sí podrían cubrirse completos. Es una decisión clínica: el sistema da la información y la persona decide. Si se decide aceptar, existe <code>aceptar-parcial</code>.</div></div>
+
+  <div class="qa"><div class="q">3. ¿Cómo evitas reservar dos veces la misma unidad?</div>
+  <div class="a">Con tres defensas: la transacción IMMEDIATE (de a una), el UPDATE condicional que exige 1 fila cambiada y el índice único en la base de datos. Lo probé con 8 hilos en paralelo compitiendo por 3 unidades: exactamente 3 reservan y ninguna se repite. Y cuando quité las defensas, la prueba falló.</div></div>
+
+  <div class="qa"><div class="q">4. ¿Y si llega la misma solicitud dos veces?</div>
+  <div class="a">El <code>request_id</code> es único. Si llega igual, devuelvo lo que ya se hizo, con código 200 y <code>repetida: true</code>. Si llega con otros datos, respondo 409 de conflicto, porque no sé cuál es la correcta. No comparo <code>fecha_hora</code>, porque es la hora del envío: en los datos, las repetidas solo cambian en eso.</div></div>
+
+  <div class="qa"><div class="q">5. ¿Una unidad que vence hoy se puede usar?</div>
+  <div class="a">Sí; lo decidí así. Los datos no traen hora de vencimiento, solo fecha, así que la unidad sirve todo su último día y queda vencida desde el día siguiente (<code>hoy &gt; vence</code>). Aparece en las alertas como “vence hoy”.</div></div>
+
+  <div class="qa"><div class="q">6. ¿Cómo se descartan las vencidas si no hay un proceso nocturno?</div>
+  <div class="a">Con el vencimiento lazy: antes de cada operación se revisan los vencimientos y las reservas de más de 24 h. Cumple R5 (“se descarta al evaluarla”) y es más simple y confiable que depender de un proceso programado.</div></div>
+
+  <div class="qa"><div class="q">7. Si se rechaza la transfusión de una unidad vencida, ¿queda descartada?</div>
+  <div class="a">Sí. Un rechazo de negocio conserva el mantenimiento, y solo un error inesperado deshace todo. Lo encontraron las pruebas: al principio el rechazo deshacía el descarte, y lo corregimos.</div></div>
+
+  <div class="qa"><div class="q">8. Explica el orden de preferencia con el CA2.</div>
+  <div class="a">Receptor A+. A- y O+ están en el nivel 2 (compatibles que no son O-), y O- está en el nivel 3. Entre A- (vence 25-12) y O+ (vence 20-12) gana O+, porque vence antes. O- queda al final porque es el donante universal y hay que cuidarlo.</div></div>
+
+  <div class="qa"><div class="q">9. ¿Ese orden tiene alguna debilidad?</div>
+  <div class="a">Sí, y la detecté con los datos reales: las solicitudes B- se quedaron sin B- y recibieron O-, como R4 permite, y después REQ-0031, un receptor O-, se quedó sin sangre. R4 solo mira el pedido actual. Una mejora sería guardar un mínimo de O- para receptores O-. Está en las limitaciones del README.</div></div>
+
+  <div class="qa"><div class="q">10. ¿Qué pasa con una reserva que no se usa?</div>
+  <div class="a">A las 24 horas vuelve a disponible (R2). Si la solicitud se queda sin unidades, pasa a “expirada”. Se puede ver en la demo adelantando el reloj.</div></div>
+
+  <div class="qa"><div class="q">11. ¿Y las 14 unidades que ya venían reservadas en el CSV?</div>
+  <div class="a">El archivo no dice para qué solicitud son ni desde cuándo. Decidí cargarlas como reservas de “carga inicial” del 16-12, que se cancelan al pasar ese día. Es la única excepción a “toda reserva tiene un ID”, y la base de datos lo hace cumplir.</div></div>
+
+  <div class="qa"><div class="q">12. ¿Cómo calculas las alertas?</div>
+  <div class="a">Vencimiento: disponibles o reservadas que vencen en 3 días o menos (1 para plaquetas). Incluyo las reservadas porque, si no se transfunden, también se pierden. Stock: glóbulos rojos disponibles estrictamente bajo el umbral de <code>umbrales.json</code>. Los umbrales se leen del archivo, no están escritos en el código.</div></div>
+
+  <div class="qa"><div class="q">13. ¿Por qué D-11 no es elegible en el CA7?</div>
+  <div class="a">Su última donación fue el 01-10: al 16-12 son 76 días, y se exigen 90. D-10 lleva 97. Los días se cuentan con fechas de calendario, sin horas, para no equivocarse por un día.</div></div>
+
+  <div class="qa"><div class="q">14. ¿Cómo calculas cuánto pedir?</div>
+  <div class="a"><code>pedir = máx(0, umbral + demanda observada − stock)</code>. Cubre que se repita la demanda y recupera el umbral. Solo hay un día de datos, así que no extrapolo a 7 días: sería inventar. Limitación: la demanda se mide por el grupo del receptor, no por la unidad que finalmente se usa.</div></div>
+
+  <div class="qa"><div class="q">15. ¿Por qué SQLite y no una base de datos “grande”?</div>
+  <div class="a">Para este alcance da transacciones reales y restricciones, y no necesita instalar un servidor. Las reglas están en el dominio, separadas: cambiar a PostgreSQL afectaría solo a la capa de infraestructura.</div></div>
+
+  <div class="qa"><div class="q">16. ¿Por qué separar en capas?</div>
+  <div class="a">Las reglas (dominio) se prueban solas, rápido y sin base de datos. La aplicación coordina las transacciones y la API solo traduce HTTP. Cada parte tiene una sola responsabilidad.</div></div>
+
+  <div class="qa"><div class="q">17. ¿Cómo sabes que tus pruebas prueban algo?</div>
+  <div class="a">Las de aceptación leen el JSON oficial. La tabla de compatibilidad está escrita a mano, no copiada del código. Varios resultados los calculé a mano antes de programar. Y rompí el código a propósito (prueba de mutación) para verificar que las pruebas fallaban.</div></div>
+
+  <div class="qa"><div class="q">18. ¿Qué hizo la IA y qué hiciste tú?</div>
+  <div class="a">La IA escribió el código y las pruebas siguiendo un plan por etapas que yo aprobé, y me propuso opciones cuando el enunciado era ambiguo. Yo tomé las decisiones de negocio: el día de vencimiento, los pedidos en espera, las reservas del CSV, la fórmula de pedido y la forma de visualizarlo. También revisé los resultados. Todo queda registrado en <code>USO_IA.md</code>, con fecha, qué se pidió y qué se verificó.</div></div>
+
+  <div class="qa"><div class="q">19. ¿Por qué las fechas son texto y no <code>Date</code>?</div>
+  <div class="a">Un <code>Date</code> tiene hora y zona horaria: “2026-12-17” podría convertirse en el 16 a las 21:00 en Chile y descuadrar un vencimiento. Con texto AAAA-MM-DD y cálculos por número de día, eso no puede pasar.</div></div>
+
+  <div class="qa"><div class="q">20. ¿Qué mejorarías con más tiempo?</div>
+  <div class="a">Guardar un mínimo de O- para receptores O-. Medir la demanda por unidad consumida y con más días de historia. Apartar unidades para las solicitudes en espera durante un tiempo corto. Agregar autenticación y roles (fuera de alcance en el enunciado).</div></div>
+</div>
+
+<!-- ============================ 9. DECISIONES A CONFIRMAR ============================ -->
+<div class="seccion">
+  <h2>9. Decisiones que debes confirmar</h2>
+  <p>Estas decisiones las tomó la IA dentro de lo que autorizaste y quedaron marcadas como <i>“pendiente de revisión”</i> en <code>USO_IA.md</code>. Revísalas: si estás de acuerdo, márcalas, y así podrás defenderlas como propias. Si alguna no te convence, avísame y la cambiamos.</p>
+  <ul class="check">
+    <li><b>Una reserva vence exactamente a las 24 h</b> (a las 23:59:59 sigue vigente; a las 24:00 ya no).</li>
+    <li><b>Desempate por <code>unidad_id</code></b> cuando el nivel y el vencimiento son iguales, para que el resultado sea siempre el mismo.</li>
+    <li><b>Una solicitud de plaquetas o plasma queda “rechazada”</b> (no en espera), porque nunca se podría cumplir.</li>
+    <li><b><code>fecha_hora</code> no cuenta</b> para decidir si un pedido repetido es el mismo.</li>
+    <li><b>Una solicitud cuyas reservas vencen sin usarse pasa a “expirada”</b> y no vuelve a la cola del encargado.</li>
+    <li><b>No se registra una donación ya vencida ni con fecha futura.</b></li>
+    <li><b>Mientras una solicitud está en espera, sus unidades no quedan apartadas.</b></li>
+    <li><b>Códigos HTTP:</b> 201 al crear una solicitud (aunque quede rechazada, el cuerpo lo dice), 200 si es repetida, 409 conflicto y 422 regla de negocio.</li>
+    <li><b>En la API, <code>fecha_hora</code> es opcional</b>: si falta, se usa la hora del reloj.</li>
+    <li><b>El servidor parte en modo demo</b> (reloj en el 16-12); con <code>RELOJ=sistema</code> usa la fecha real.</li>
+  </ul>
+
+  <h3>Decisiones tuyas (ya confirmadas)</h3>
+  <table>
+    <tr><th>#</th><th>Decisión</th></tr>
+    <tr><td>2</td><td>Una unidad se puede usar el día que vence; los datos no traen hora, así que vale hasta el final de ese día.</td></tr>
+    <tr><td>3</td><td>Un pedido que no alcanza no se reserva: se rechaza con motivo y queda en espera para el encargado (reintentar, aceptar parcial, cancelar).</td></tr>
+    <tr><td>8</td><td>Toda reserva va ligada a un ID; las del CSV, que no lo tienen, se cancelan al pasar el día.</td></tr>
+    <tr><td>9</td><td>Un pedido repetido sigue la decisión 4: mismo resultado; con otros datos, conflicto.</td></tr>
+    <tr><td>—</td><td>Recomendaciones de la etapa 4: las reservadas también generan alerta; “bajo umbral” es estrictamente menor; se convoca solo al grupo en alerta; la alerta muestra la demanda en espera.</td></tr>
+    <tr><td>—</td><td>Visualización con Swagger (opción A); fórmula de pedido sin extrapolar (opción 1); informe en PDF.</td></tr>
+  </table>
+</div>
+
+<!-- ============================ 10. ANEXOS ============================ -->
+<div class="seccion">
+  <h2>10. Anexos</h2>
+
+  <h3>A. Rutas de la API</h3>
+  <table>
+    <tr><th>Ruta</th><th>Quién</th><th>Qué hace / códigos</th></tr>
+    <tr><td><span class="ruta post">POST /solicitudes</span></td><td>Médico</td><td>Solicitar · 201 creada, 200 repetida, 400 datos, 409 conflicto</td></tr>
+    <tr><td><span class="ruta get">GET /solicitudes</span> · <span class="ruta get">/solicitudes/{id}</span></td><td>Todos</td><td>Consultar (filtro <code>estado</code>)</td></tr>
+    <tr><td><span class="ruta get">GET /solicitudes/en-espera</span></td><td>Encargado</td><td>Cola de decisión</td></tr>
+    <tr><td><span class="ruta post">POST /solicitudes/{id}/reintentar</span></td><td>Encargado</td><td>Volver a evaluar · 409 si no está en espera</td></tr>
+    <tr><td><span class="ruta post">POST /solicitudes/{id}/aceptar-parcial</span></td><td>Encargado</td><td>Reservar lo que hay · 422 si no hay ninguna</td></tr>
+    <tr><td><span class="ruta post">POST /solicitudes/{id}/cancelar</span></td><td>Encargado</td><td>Cerrar</td></tr>
+    <tr><td><span class="ruta post">POST /donaciones</span></td><td>Tecnólogo</td><td>Registrar · 201, 400 fecha futura, 409 id repetido, 422 ya vencida</td></tr>
+    <tr><td><span class="ruta get">GET /unidades</span></td><td>Tecnólogo</td><td>Inventario (filtros <code>estado</code>, <code>grupo</code>, <code>componente</code>)</td></tr>
+    <tr><td><span class="ruta get">GET /unidades/{id}</span></td><td>Tecnólogo</td><td>Unidad, reserva activa e historial</td></tr>
+    <tr><td><span class="ruta post">POST /unidades/{id}/transfundir</span></td><td>Tecnólogo</td><td>409 si no está reservada · 422 vencida o reserva vencida</td></tr>
+    <tr><td><span class="ruta post">POST /unidades/{id}/descartar</span></td><td>Tecnólogo</td><td>Baja con <code>{"motivo": "..."}</code></td></tr>
+    <tr><td><span class="ruta get">GET /alertas</span></td><td>Tecnólogo</td><td>R7</td></tr>
+    <tr><td><span class="ruta get">GET /donantes/convocar</span></td><td>Coordinadora</td><td>R8 (filtro <code>grupo</code>)</td></tr>
+    <tr><td><span class="ruta get">GET /recomendacion-pedido</span></td><td>Banco</td><td>Extra</td></tr>
+    <tr><td><span class="ruta get">GET</span>/<span class="ruta post">POST /demo/reloj</span> · <span class="ruta post">POST /demo/cargar-solicitudes</span></td><td>Demo</td><td>Reloj y carga de <code>docs/</code></td></tr>
+  </table>
+
+  <h3>B. Reglas → archivos → pruebas</h3>
+  <table>
+    <tr><th>Regla / CA</th><th>Implementación</th><th>Prueba</th></tr>
+    <tr><td>R1 · CA4</td><td><code>domain/expiry.ts</code></td><td><code>unit/expiry.test.ts</code>, <code>acceptance/ca4-ca7.test.ts</code></td></tr>
+    <tr><td>R2</td><td><code>domain/unitState.ts</code>, <code>infrastructure/store.ts</code></td><td><code>unit/unitState.test.ts</code>, <code>unit/requests.test.ts</code></td></tr>
+    <tr><td>R3 · CA3</td><td><code>domain/compatibility.ts</code></td><td><code>unit/compatibility.test.ts</code>, <code>acceptance/ca1-ca4</code>, <code>ca3-ca5-ca6</code></td></tr>
+    <tr><td>R4 · CA1, CA2</td><td><code>domain/selection.ts</code></td><td><code>unit/selection.test.ts</code>, <code>acceptance/ca1-ca4.test.ts</code></td></tr>
+    <tr><td>R5 · CA6</td><td><code>application/refreshInventory.ts</code>, <code>transaction.ts</code></td><td><code>acceptance/ca3-ca5-ca6.test.ts</code>, <code>unit/units.test.ts</code></td></tr>
+    <tr><td>R6 · CA5</td><td><code>application/requests.ts</code>, <code>infrastructure/db.ts</code></td><td><code>acceptance/ca3-ca5-ca6.test.ts</code>, <code>concurrency/</code></td></tr>
+    <tr><td>R7</td><td><code>domain/alerts.ts</code>, <code>application/alerts.ts</code></td><td><code>unit/alerts.test.ts</code></td></tr>
+    <tr><td>R8 · CA7</td><td><code>domain/donors.ts</code></td><td><code>unit/donors.test.ts</code>, <code>acceptance/ca4-ca7.test.ts</code></td></tr>
+    <tr><td>Extra pedido</td><td><code>domain/restock.ts</code></td><td><code>unit/restock.test.ts</code></td></tr>
+  </table>
+
+  <h3>C. Archivos de documentación del proyecto</h3>
+  <ul>
+    <li><code>README.md</code>: para quien evalúa (estados, decisiones, uso de IA).</li>
+    <li><code>USO_IA.md</code>: registro detallado del uso de IA, etapa por etapa.</li>
+    <li><code>CLAUDE.md</code>: instrucciones del proyecto para la IA y registro de decisiones.</li>
+    <li><code>informe/informe.html</code>: fuente de este PDF.</li>
+  </ul>
+
+  <p class="pie">Banco de sangre · Informe generado el 19-12-2026 · Datos 100 % ficticios.</p>
+</div>
+
+</body>
+</html>
