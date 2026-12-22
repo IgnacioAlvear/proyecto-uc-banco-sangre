@@ -1,11 +1,18 @@
+// Tipo de la aplicación Fastify.
 import type { FastifyInstance } from 'fastify';
+// Casos de uso de alertas, donantes y recomendación de pedido.
 import { donantesAConvocar, obtenerAlertas, recomendacionPedido } from '../../application/alerts.ts';
+// Tipo de las dependencias de la API.
 import type { AppDeps } from '../app.ts';
+// Esquema del filtro por grupo y conversor a JSON Schema.
 import { aJsonSchema, grupoQuery } from '../schemas.ts';
 
+// Sección "Alertas y donantes" de Swagger.
 const tags = ['Alertas y donantes'];
 
+/** Registra las rutas de alertas. Si no vienen solicitudes observadas, se usa una lista vacía. */
 export function rutasAlertas(app: FastifyInstance, { ctx, umbrales, solicitudesObservadas = [] }: AppDeps): void {
+  // GET /recomendacion-pedido: extra, cuánto pedir por grupo.
   app.get(
     '/recomendacion-pedido',
     {
@@ -21,6 +28,7 @@ export function rutasAlertas(app: FastifyInstance, { ctx, umbrales, solicitudesO
     async () => recomendacionPedido(ctx, umbrales, solicitudesObservadas),
   );
 
+  // GET /alertas: alertas de vencimiento y de stock bajo.
   app.get(
     '/alertas',
     {
@@ -36,6 +44,7 @@ export function rutasAlertas(app: FastifyInstance, { ctx, umbrales, solicitudesO
     async () => obtenerAlertas(ctx, umbrales),
   );
 
+  // GET /donantes/convocar: donantes elegibles (de un grupo, o de todos los grupos en alerta).
   app.get(
     '/donantes/convocar',
     {
@@ -48,6 +57,7 @@ export function rutasAlertas(app: FastifyInstance, { ctx, umbrales, solicitudesO
         querystring: aJsonSchema(grupoQuery),
       },
     },
+    // Se valida el filtro ?grupo= (opcional) y se consulta.
     async (req) => donantesAConvocar(ctx, umbrales, grupoQuery.parse(req.query).grupo),
   );
 }

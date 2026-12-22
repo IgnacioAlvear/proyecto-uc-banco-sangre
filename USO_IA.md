@@ -163,3 +163,24 @@ Regla de trabajo: Ignacio decide; la IA propone y ejecuta. Cada etapa parte con 
 **Qué decidió o verificó Ignacio**
 - Visibilidad, nombre del repositorio y ubicación de `CLAUDE.md`.
 - Inició sesión en GitHub él mismo (`gh auth login`).
+
+---
+
+## 2026-12-22 — Swagger para pruebas y código comentado
+
+**Qué se pidió**
+- Levantar Swagger para probar la API.
+- Comentar todo el código, explicando qué hace cada línea o grupo de líneas.
+
+**Qué hizo la IA**
+- Levantó el servidor (`npm start`, modo demo, reloj el 16-12-2026 08:00). Swagger quedó en http://localhost:3000/docs.
+- Agregó comentarios en español a los 31 archivos de `src/`. Solo se agregaron comentarios; la lógica no cambió.
+- El esquema SQL de `db.ts` se explica en un comentario aparte, encima del texto SQL, para no modificar el esquema.
+- Lo verificó así:
+  - un script compara cada archivo con su versión del último commit, ignorando comentarios y espacios. Resultado: 0 diferencias de código;
+  - se comprobó que el script detecta un cambio real: se cambió `>` por `>=` y lo marcó;
+  - `npm run typecheck` sin errores;
+  - `npm test`: 118 de 118 pruebas pasan.
+
+**Qué decidió o verificó Ignacio**
+- Pidió los comentarios y que se subieran a GitHub (commit en la rama main del repositorio privado).

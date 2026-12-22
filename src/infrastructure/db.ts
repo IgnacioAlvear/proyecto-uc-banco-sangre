@@ -1,5 +1,7 @@
+// Librería de SQLite para Node (API síncrona: cada consulta termina antes de seguir).
 import Database from 'better-sqlite3';
 
+// Alias corto para el tipo de una conexión a la base de datos.
 export type Db = Database.Database;
 
 /**
@@ -10,6 +12,26 @@ export type Db = Database.Database;
  *  - toda reserva está ligada a una solicitud, salvo las de la carga inicial (decisión 8)
  *  - request_id único (idempotencia, R6)
  *  - el registro de cambios de estado no se puede modificar ni borrar (triggers)
+ *
+ * Qué hace cada bloque del SQL de abajo (los comentarios van aquí y no dentro
+ * del texto SQL, para no alterar el esquema):
+ *
+ *  units            → una fila por bolsa de sangre. CHECK limita grupo, componente
+ *                     y estado a los valores válidos. `vence` se guarda ya calculado (R1).
+ *  requests         → una fila por solicitud. request_id es PRIMARY KEY: no puede
+ *                     repetirse (R6). cantidad > 0. estado limitado a los 6 valores
+ *                     posibles. `motivo` explica por qué quedó en espera o rechazada.
+ *  reservations     → historial de reservas. Cada una apunta a una unidad y (salvo la
+ *                     carga inicial) a una solicitud. El CHECK final obliga a que
+ *                     "origen = carga_inicial" sea verdadero exactamente cuando no hay
+ *                     request_id (decisión 8). `vence_en` es el plazo de 24 h.
+ *  una_reserva_activa_por_unidad → índice único PARCIAL: solo entre reservas
+ *                     'activa', no puede haber dos con la misma unidad. Es la
+ *                     última barrera contra la doble reserva (R6).
+ *  donors           → donantes; diferido se guarda como 0/1 (SQLite no tiene booleanos).
+ *  unit_state_log   → registro de cada cambio de estado (decisión 6).
+ *  triggers         → antes de cualquier UPDATE o DELETE sobre unit_state_log se
+ *                     aborta con error: el historial solo admite agregar filas.
  */
 const SCHEMA = `
 CREATE TABLE IF NOT EXISTS units (
@@ -85,10 +107,16 @@ CREATE TRIGGER IF NOT EXISTS unit_state_log_sin_delete
  * - busy_timeout: si otra conexión tiene el candado, espera hasta 5 s en vez de fallar.
  */
 export function openDatabase(file = ':memory:'): Db {
+  // Abre el archivo (o crea una base temporal en memoria si es ':memory:').
   const db = new Database(file);
+  // Modo WAL: lecturas y escritura pueden convivir.
   db.pragma('journal_mode = WAL');
+  // Si la base está ocupada por otra conexión, espera hasta 5000 ms antes de dar error.
   db.pragma('busy_timeout = 5000');
+  // Activa la verificación de claves foráneas (SQLite la trae apagada por defecto).
   db.pragma('foreign_keys = ON');
+  // Crea las tablas, índices y triggers si no existen.
   db.exec(SCHEMA);
+  // Devuelve la conexión lista para usar.
   return db;
 }
